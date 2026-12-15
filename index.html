@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Congratulations! Strategic Imperial Dream Team</title>
+<meta property="og:title" content="Congratulations! Strategic Imperial Dream Team">
+<meta property="og:description" content="Achieving Greater Success Together! — Atomy Dream Center">
+<meta property="og:image" content="https://atomydreamcenter.github.io/Atomy-Global/poster.jpg">
+<meta property="og:type" content="website">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { min-height:100%; }
+  body {
+    font-family: Georgia, "Times New Roman", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+    background: radial-gradient(120% 90% at 50% 0%, #123a8f 0%, #0a1f5c 42%, #050f33 78%, #03081f 100%);
+    color:#fff; overflow-x:hidden;
+  }
+  .wrap { max-width:520px; margin:0 auto; position:relative; padding:0 14px 40px; }
+
+  /* ---------- sparkles ---------- */
+  .sparkles { position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .sparkles span {
+    position:absolute; border-radius:50%; background:#ffe9a8;
+    box-shadow:0 0 6px 2px rgba(255,215,110,.85);
+    animation:twinkle 2.6s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%,100%{opacity:.12; transform:scale(.6)} 50%{opacity:1; transform:scale(1.25)} }
+
+  /* ---------- screen 1 : cover ---------- */
+  #cover {
+    min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; cursor:pointer; position:relative; z-index:2; padding:28px 0;
+    transition:opacity .55s ease, transform .55s ease;
+  }
+  #cover.leaving { opacity:0; transform:scale(1.14); pointer-events:none; }
+  .logo-ring {
+    position:relative; width:min(78vw, 400px); aspect-ratio:1/1; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .logo-ring::before {
+    content:""; position:absolute; inset:-9px; border-radius:50%;
+    background:conic-gradient(from 0deg, transparent 0deg, #ffd75e 55deg, #fff6cf 90deg, transparent 140deg,
+               transparent 180deg, #6db3ff 235deg, #eaf4ff 270deg, transparent 320deg);
+    animation:spin 7s linear infinite;
+    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+            mask:radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .logo-ring img {
+    width:100%; height:100%; object-fit:cover; border-radius:50%; display:block;
+    border:3px solid rgba(255,215,94,.9);
+    animation:pulseGlow 2.8s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {
+    0%,100%{ box-shadow:0 0 26px 4px rgba(255,199,64,.45), 0 0 70px 14px rgba(70,140,255,.35); transform:scale(1); }
+    50%    { box-shadow:0 0 44px 12px rgba(255,199,64,.8),  0 0 110px 26px rgba(70,140,255,.55); transform:scale(1.025); }
+  }
+  .cover-team {
+    margin-top:30px; font-size:clamp(22px,6vw,30px); font-weight:700; letter-spacing:.5px;
+    background:linear-gradient(180deg,#fff8dc,#ffd75e 55%,#c9930a);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 2px 6px rgba(0,0,0,.55));
+  }
+  .cover-tap {
+    margin-top:16px; font-size:clamp(15px,4.4vw,18px); color:#dbeaff; line-height:1.55;
+    animation:tapPulse 1.7s ease-in-out infinite;
+  }
+  @keyframes tapPulse { 0%,100%{opacity:.55; transform:translateY(0)} 50%{opacity:1; transform:translateY(-3px)} }
+
+  /* ---------- screen 2 : poster ---------- */
+  #poster { display:none; position:relative; z-index:2; padding-top:26px; }
+  #poster.show { display:block; animation:posterIn .8s cubic-bezier(.2,.9,.3,1.15) both; }
+  @keyframes posterIn { from{opacity:0; transform:scale(.86) translateY(26px)} to{opacity:1; transform:scale(1) translateY(0)} }
+  .brand { text-align:center; font-family:Arial, Helvetica, sans-serif; }
+  .brand .atom { font-size:32px; font-weight:800; color:#5db9ff; letter-spacing:.5px; padding:14px 0 2px; text-shadow:0 0 22px rgba(90,170,255,.85), 0 0 46px rgba(90,170,255,.45); }
+  .brand .atomy { font-size:14px; font-weight:700; color:#bcd9ff; letter-spacing:7px; margin-top:3px; text-shadow:0 0 14px rgba(120,190,255,.7); }
+  .crown { text-align:center; font-size:42px; line-height:1.25; color:#ffd75e; margin:16px 0 8px; padding:6px 0;
+           text-shadow:0 0 18px rgba(255,199,64,.9), 0 3px 4px rgba(0,0,0,.5); }
+  .ribbon {
+    margin:8px auto 0; max-width:96%; text-align:center; padding:9px 18px;
+    background:linear-gradient(180deg,#1c4fb8,#0d2f7d 60%,#0a2566);
+    border:2px solid #e9c452; border-radius:10px;
+    box-shadow:0 4px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.35);
+    font-style:italic; font-weight:700; color:#fff;
+  }
+  .ribbon.team { font-size:clamp(19px,5.6vw,26px); }
+  .congrats {
+    text-align:center; margin-top:20px; font-weight:900; font-style:italic;
+    font-size:clamp(33px,10.2vw,52px); line-height:1.18; padding:4px 6px;
+    background:linear-gradient(180deg,#fffbe8 0%,#ffe98a 30%,#f5b921 55%,#fff0b3 75%,#c9930a 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 3px 3px rgba(90,50,0,.65)) drop-shadow(0 0 16px rgba(255,199,64,.45));
+  }
+  .ribbon.sub { font-size:clamp(15px,4.6vw,20px); margin-top:12px;
+    background:linear-gradient(180deg,#fff3cf,#f3d98b 60%,#e3bc55); color:#12306e; border-color:#fff0b3; }
+  .date-line { text-align:center; margin-top:12px; font-size:16px; color:#ffe9a8; letter-spacing:1px; display:none; }
+
+  .rank {
+    display:flex; margin-top:20px; border-radius:20px; overflow:hidden;
+    border:3px solid #e9c452; box-shadow:0 8px 24px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.25);
+    background:#fdf6e0;
+  }
+  .rank .label {
+    flex:0 0 42%; display:flex; align-items:stretch; justify-content:center;
+    padding:0; overflow:hidden;
+  }
+  .rank .label { position:relative; }
+  .rank .label img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+  .rank .label::after { content:""; position:absolute; inset:0; pointer-events:none;
+    box-shadow:inset 0 0 46px 22px rgba(0,0,0,.5); }
+  .rank .ornament { font-size:38px; line-height:1; margin-bottom:8px; filter:drop-shadow(0 2px 5px rgba(0,0,0,.55)); }
+  .rank .rank-name { font-size:clamp(18px,5.4vw,25px); font-weight:800; font-style:italic; line-height:1.18;
+                     text-shadow:0 2px 5px rgba(0,0,0,.6); }
+  .rank.rose   .label { background:linear-gradient(160deg,#c2185b,#7b0d3f 65%,#57082c); }
+  .rank.rose   .ornament { color:#ff8fb8; }
+  .rank.diamond .label { background:linear-gradient(160deg,#1c6fe0,#0d3f96 65%,#082c6e); }
+  .rank.diamond .ornament { color:#bfe6ff; text-shadow:0 0 16px rgba(120,200,255,.95); }
+  .rank.sales  .label { background:linear-gradient(160deg,#8e24aa,#55106e 65%,#3c0a4e); }
+  .rank.sales  .ornament { color:#ffd75e; }
+  .rank .names {
+    flex:1; display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:16px 14px; color:#2a1c05; font-weight:700; line-height:1.5;
+    background:linear-gradient(180deg,#fffdf4,#fdf0cd);
+  }
+  .rank.rose .names    { font-size:clamp(22px,6.6vw,30px); padding:22px 14px; }
+  .rank.diamond .names { font-size:clamp(18px,5.4vw,24px); line-height:1.6; padding:20px 14px; }
+  .rank.sales .names   { font-size:clamp(15px,4.4vw,17.5px); font-weight:600; line-height:1.75; padding:20px 14px; }
+
+  .letsgo {
+    margin-top:26px; text-align:center; padding:18px 12px 16px; border-radius:16px;
+    background:linear-gradient(180deg,#1c4fb8,#0a2566 70%);
+    border:3px solid #e9c452; box-shadow:0 8px 24px rgba(0,0,0,.55);
+  }
+  .letsgo .big {
+    font-size:clamp(30px,9.5vw,46px); font-weight:900; font-style:italic; line-height:1.1;
+    background:linear-gradient(180deg,#fffbe8,#ffe98a 35%,#f5b921 60%,#fff0b3 80%,#c9930a);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 3px 3px rgba(90,50,0,.6));
+  }
+  .letsgo .toward { margin-top:6px; font-size:clamp(17px,5.4vw,24px); font-style:italic; font-weight:700; color:#fff; }
+  .letsgo .toward b { color:#ffd75e; font-size:1.25em; }
+  .footer { text-align:center; margin-top:22px; font-size:clamp(18px,5.6vw,24px); font-style:italic; color:#eaf2ff;
+            text-shadow:0 2px 8px rgba(0,0,0,.6); }
+  .footer::before,.footer::after { content:" — "; color:#e9c452; }
+
+
+  .poster-slice { text-align:center; }
+  .poster-slice img, .poster-slice video { display:block; width:100%; height:auto; border-radius:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,.55), 0 0 0 2px rgba(233,196,82,.45); }
+  .poster-slice.top {
+    padding:20px 10px 6px; border-radius:18px;
+    background:radial-gradient(90% 100% at 50% 0%, rgba(110,180,255,.35) 0%, rgba(20,60,160,.18) 45%, transparent 75%);
+  }
+  .poster-slice.bottom { margin-top:22px; }
+  .total-count-wrap { text-align:center; margin-top:16px; }
+  .total-count {
+    display:inline-block; white-space:nowrap;
+    font-size:clamp(16px,4.8vw,20px); font-weight:800; color:#3a2600;
+    background:linear-gradient(180deg,#ffe98a,#f5b921);
+    border:2px solid #fff0b3; border-radius:999px; padding:10px 26px;
+    box-shadow:0 6px 20px rgba(245,185,33,.45);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  }
+
+  .actions { text-align:center; margin-top:26px; }
+  .celebrate-btn {
+    font-family:inherit; font-size:17px; font-weight:800; cursor:pointer;
+    padding:13px 30px; border-radius:999px; border:2px solid #ffe98a; color:#3a2600;
+    background:linear-gradient(180deg,#ffe98a,#f5b921); box-shadow:0 6px 20px rgba(245,185,33,.45);
+  }
+  .celebrate-btn:active { transform:scale(.97); }
+  .back-link { display:inline-block; margin-top:16px; color:#bcd9ff; font-size:14px; text-decoration:underline; cursor:pointer; }
+
+  /* ---------- admin ---------- */
+  #admin {
+    display:none; position:relative; z-index:3; margin-top:18px; padding:18px;
+    background:#fff; color:#222; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.5);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  }
+  #admin.show { display:block; }
+  #admin h2 { font-size:19px; margin-bottom:6px; }
+  #admin p.hint { font-size:13px; color:#666; line-height:1.55; margin-bottom:14px; }
+  #admin label { display:block; font-size:14px; font-weight:700; margin:14px 0 6px; }
+  #admin textarea, #admin input[type=text] {
+    width:100%; padding:11px; font-size:15px; border:1.5px solid #ccd4e0; border-radius:10px;
+    font-family:inherit; background:#fbfcfe;
+  }
+  #admin textarea { min-height:74px; resize:vertical; line-height:1.5; }
+  #admin .btn-row { display:flex; gap:9px; margin-top:18px; flex-wrap:wrap; }
+  #admin button {
+    flex:1; min-width:130px; padding:13px 10px; font-size:15px; font-weight:800; cursor:pointer;
+    border-radius:11px; border:none; font-family:inherit;
+  }
+  #btnPreview { background:#e8eefb; color:#12306e; }
+  #btnMakeLink { background:linear-gradient(180deg,#ffe98a,#f5b921); color:#3a2600; }
+  #btnCopy { background:#12306e; color:#fff; }
+  #shareLink { margin-top:14px; font-size:12.5px; }
+  #adminMsg { margin-top:10px; font-size:14px; font-weight:700; color:#0a7a33; min-height:20px; }
+
+  #confetti { position:fixed; inset:0; pointer-events:none; z-index:50; }
+</style>
+</head>
+<body>
+<div class="sparkles" id="sparkles"></div>
+<canvas id="confetti"></canvas>
+
+<div class="wrap">
+
+  <!-- ADMIN -->
+  <section id="admin">
+    <h2>🎉 승급자 명단 편집</h2>
+    <p class="hint">각 직급 칸에 이름을 <b>한 줄에 한 명씩</b> 입력하세요. 입력 후 <b>공유 링크 만들기</b>를 누르고, 만들어진 링크를 복사해서 페이스북에 올리시면 됩니다. 링크를 여는 분들에게는 입력하신 명단이 그대로 보입니다.</p>
+
+    <label for="inRose">Sharon Rose Master</label>
+    <textarea id="inRose"></textarea>
+
+    <label for="inDiamond">Diamond Master</label>
+    <textarea id="inDiamond"></textarea>
+
+    <label for="inSales">Sales Master</label>
+    <textarea id="inSales"></textarea>
+
+    <label for="inDate">날짜 문구 (선택, 예: December 2026)</label>
+    <input type="text" id="inDate" placeholder="비워두면 표시되지 않습니다">
+
+    <div class="btn-row">
+      <button id="btnPreview" type="button">미리보기</button>
+      <button id="btnMakeLink" type="button">공유 링크 만들기</button>
+    </div>
+    <input type="text" id="shareLink" readonly placeholder="여기에 공유 링크가 만들어집니다">
+    <div class="btn-row">
+      <button id="btnCopy" type="button">링크 복사</button>
+    </div>
+    <div id="adminMsg"></div>
+  </section>
+
+  <!-- SCREEN 1 : COVER -->
+  <section id="cover">
+    <div class="logo-ring"><img src="logo.jpg" alt="Strategic Imperial Dream Team"></div>
+    <div class="cover-team">Strategic Imperial<br>Dream Team</div>
+    <div class="cover-tap">👆 Tap to Open<br>눌러서 열어보세요</div>
+  </section>
+
+  <!-- SCREEN 2 : POSTER -->
+  <section id="poster">
+    <div class="poster-slice top"><video src="top.mp4" poster="top.jpg" autoplay muted loop playsinline aria-label="Congratulations! Strategic Imperial Dream Team"></video></div>
+    <div class="date-line" id="dateLine"></div>
+
+    <div class="rank rose">
+      <div class="label"><img src="label-rose.jpg" alt="Sharon Rose Master"></div>
+      <div class="names" id="namesRose"></div>
+    </div>
+
+    <div class="rank diamond">
+      <div class="label"><img src="label-diamond.jpg" alt="Diamond Master"></div>
+      <div class="names" id="namesDiamond"></div>
+    </div>
+
+    <div class="rank sales">
+      <div class="label"><img src="label-sales.jpg" alt="Sales Master"></div>
+      <div class="names" id="namesSales"></div>
+    </div>
+
+    <div class="total-count-wrap"><span class="total-count" id="totalCount"></span></div>
+
+    <div class="poster-slice bottom"><img src="bottom.jpg" alt="LET'S GO! IMPERIAL! Toward a 100 Trillion Company! Atomy Dream Center"></div>
+
+    <div class="actions">
+      <button class="celebrate-btn" id="btnCelebrate" type="button">🎉 Celebrate again</button><br>
+      <span class="back-link" id="backLink">← Back to logo</span>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var DEFAULTS = {
+    date: "",
+    rose: ["Jane Jueunlyu Ro"],
+    diamond: ["Mi Park","Young Cha Mun","Poksun K Peters","Evelyn Jam"],
+    sales: ["Seung Oh","Kisuk Choi","Sa soon Shin","Kwihwa Choe","Sylvia Pak","Kyung Jun",
+            "Myong Yun","Gi Kim","Jeong ok Shim","Kyunghee Hwang","Iktae Yoo","Maria E Diaz",
+            "Maricel Vargas","Eugene Ateh","Grace M Kicha","Helga Tanwani","Favour Olawale"]
+  };
+
+  /* ---------- hash encode/decode (base64url JSON, UTF-8 safe) ---------- */
+  function encodeData(d){
+    var json = JSON.stringify({d:d.date||"", r:d.rose, m:d.diamond, s:d.sales});
+    var b64 = btoa(unescape(encodeURIComponent(json)));
+    return b64.replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  function decodeData(str){
+    try{
+      var b64 = str.replace(/-/g,"+").replace(/_/g,"/");
+      while(b64.length % 4) b64 += "=";
+      var obj = JSON.parse(decodeURIComponent(escape(atob(b64))));
+      if(!obj || typeof obj !== "object") return null;
+      function arr(v){ return Array.isArray(v) ? v.filter(function(x){return typeof x==="string" && x.trim();}) : null; }
+      var r=arr(obj.r), m=arr(obj.m), s=arr(obj.s);
+      if(!r && !m && !s) return null;
+      return {
+        date: typeof obj.d==="string" ? obj.d : "",
+        rose: r && r.length ? r : DEFAULTS.rose,
+        diamond: m && m.length ? m : DEFAULTS.diamond,
+        sales: s && s.length ? s : DEFAULTS.sales
+      };
+    }catch(e){ return null; }
+  }
+
+  var data = DEFAULTS;
+  if(location.hash && location.hash.length > 1){
+    var parsed = decodeData(location.hash.slice(1));
+    if(parsed) data = parsed;
+  }
+
+  /* ---------- render names ---------- */
+  function render(d){
+    document.getElementById("namesRose").textContent    = d.rose.join("  ·  ");
+    document.getElementById("namesDiamond").textContent = d.diamond.join("  ·  ");
+    document.getElementById("namesSales").textContent   = d.sales.join("  ·  ");
+    var total = d.rose.length + d.diamond.length + d.sales.length;
+    document.getElementById("totalCount").textContent = "🎉 Total Promotions : " + total + "";
+    var dl = document.getElementById("dateLine");
+    if(d.date && d.date.trim()){ dl.textContent = d.date.trim(); dl.style.display = "block"; }
+    else { dl.style.display = "none"; }
+  }
+  render(data);
+
+  /* ---------- sparkles ---------- */
+  var sp = document.getElementById("sparkles");
+  for(var i=0;i<46;i++){
+    var s = document.createElement("span");
+    var size = 2 + Math.random()*3.5;
+    s.style.width = s.style.height = size + "px";
+    s.style.left = (Math.random()*100) + "%";
+    s.style.top  = (Math.random()*100) + "%";
+    s.style.animationDelay = (Math.random()*2.6) + "s";
+    s.style.animationDuration = (1.9 + Math.random()*1.8) + "s";
+    sp.appendChild(s);
+  }
+
+  /* ---------- confetti ---------- */
+  var canvas = document.getElementById("confetti"), ctx = canvas.getContext("2d");
+  var particles = [], rafId = null;
+  function sizeCanvas(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+  sizeCanvas(); addEventListener("resize", sizeCanvas);
+
+  function burst(x, y, count){
+    var colors = ["#ffd75e","#f5b921","#fff3cf","#6db3ff","#1c6fe0","#ffffff","#ff8fb8"];
+    for(var i=0;i<count;i++){
+      var ang = Math.random()*Math.PI*2, speed = 3 + Math.random()*9;
+      particles.push({
+        x:x, y:y,
+        vx:Math.cos(ang)*speed, vy:Math.sin(ang)*speed - 5,
+        w:5+Math.random()*7, h:8+Math.random()*9,
+        rot:Math.random()*Math.PI, vr:(Math.random()-.5)*.35,
+        color:colors[(Math.random()*colors.length)|0],
+        life:1, decay:.006 + Math.random()*.007,
+        circle:Math.random() < .3
+      });
+    }
+    if(!rafId) tick();
+  }
+  function tick(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles = particles.filter(function(p){ return p.life > 0 && p.y < canvas.height + 30; });
+    particles.forEach(function(p){
+      p.vy += .22; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= p.decay;
+      ctx.save();
+      ctx.globalAlpha = Math.max(p.life, 0);
+      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      if(p.circle){ ctx.beginPath(); ctx.arc(0,0,p.w/2,0,Math.PI*2); ctx.fill(); }
+      else ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h * Math.abs(Math.sin(p.rot*2)) + 1.5);
+      ctx.restore();
+    });
+    if(particles.length){ rafId = requestAnimationFrame(tick); }
+    else { rafId = null; ctx.clearRect(0,0,canvas.width,canvas.height); }
+  }
+  function celebrate(){
+    burst(innerWidth/2, innerHeight*0.42, 190);
+    setTimeout(function(){ burst(innerWidth*0.18, innerHeight*0.3, 80); }, 220);
+    setTimeout(function(){ burst(innerWidth*0.82, innerHeight*0.3, 80); }, 420);
+  }
+
+  /* ---------- screen switching ---------- */
+  var cover = document.getElementById("cover"), poster = document.getElementById("poster");
+  var opened = false;
+  function openPoster(withConfetti){
+    if(opened) return; opened = true;
+    cover.classList.add("leaving");
+    setTimeout(function(){
+      cover.style.display = "none";
+      poster.classList.add("show");
+      window.scrollTo(0,0);
+      if(withConfetti) celebrate();
+    }, 480);
+  }
+  cover.addEventListener("click", function(e){
+    burst(e.clientX || innerWidth/2, e.clientY || innerHeight/2, 120);
+    openPoster(true);
+  });
+  document.getElementById("btnCelebrate").addEventListener("click", celebrate);
+  document.getElementById("backLink").addEventListener("click", function(){
+    opened = false;
+    poster.classList.remove("show");
+    cover.style.display = "flex";
+    requestAnimationFrame(function(){ cover.classList.remove("leaving"); });
+    window.scrollTo(0,0);
+  });
+
+  /* ---------- admin mode ---------- */
+  var params = new URLSearchParams(location.search);
+  var isAdmin = params.get("admin") === "1";
+  if(isAdmin){
+    document.getElementById("admin").classList.add("show");
+    var inRose = document.getElementById("inRose"),
+        inDiamond = document.getElementById("inDiamond"),
+        inSales = document.getElementById("inSales"),
+        inDate = document.getElementById("inDate"),
+        shareLink = document.getElementById("shareLink"),
+        msg = document.getElementById("adminMsg");
+    inRose.value = data.rose.join("\n");
+    inDiamond.value = data.diamond.join("\n");
+    inSales.value = data.sales.join("\n");
+    inDate.value = data.date || "";
+
+    function lines(el){
+      return el.value.split("\n").map(function(x){return x.trim();}).filter(Boolean);
+    }
+    function collect(){
+      return { date:inDate.value.trim(), rose:lines(inRose), diamond:lines(inDiamond), sales:lines(inSales) };
+    }
+    document.getElementById("btnPreview").addEventListener("click", function(){
+      render(collect());
+      cover.style.display = "none";
+      poster.classList.add("show"); opened = true;
+      poster.scrollIntoView({behavior:"smooth"});
+      celebrate();
+    });
+    document.getElementById("btnMakeLink").addEventListener("click", function(){
+      var d = collect();
+      render(d);
+      var base = location.origin + location.pathname;
+      shareLink.value = base + "#" + encodeData(d);
+      msg.style.color = "#0a7a33";
+      msg.textContent = "✅ 공유 링크가 만들어졌습니다. 아래 링크 복사 버튼을 누르세요.";
+      shareLink.select();
+    });
+    document.getElementById("btnCopy").addEventListener("click", function(){
+      if(!shareLink.value){
+        msg.style.color = "#c0392b";
+        msg.textContent = "먼저 '공유 링크 만들기' 버튼을 눌러 주세요.";
+        return;
+      }
+      function done(){
+        msg.style.color = "#0a7a33";
+        msg.textContent = "✅ 링크가 복사되었습니다. 페이스북에 붙여넣으세요!";
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(shareLink.value).then(done, function(){
+          shareLink.select(); document.execCommand("copy"); done();
+        });
+      } else {
+        shareLink.select(); document.execCommand("copy"); done();
+      }
+    });
+  }
+
+  /* ---------- direct open (testing / deep link) ---------- */
+  if(params.get("open") === "1" && !isAdmin){
+    cover.style.display = "none";
+    poster.classList.add("show");
+    opened = true;
+  }
+})();
+</script>
+</body>
+</html>
