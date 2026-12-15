@@ -119,7 +119,7 @@
   .rank.sales  .label { background:linear-gradient(160deg,#8e24aa,#55106e 65%,#3c0a4e); }
   .rank.sales  .ornament { color:#ffd75e; }
   .rank .names {
-    flex:1; display:flex; align-items:center; justify-content:center; text-align:center;
+    flex:1; display:flex; align-items:flex-start; justify-content:center; text-align:center; overflow:hidden;
     padding:16px 14px; color:#2a1c05; font-weight:700; line-height:1.5;
     background:linear-gradient(180deg,#fffdf4,#fdf0cd);
   }
@@ -153,6 +153,19 @@
     background:radial-gradient(90% 100% at 50% 0%, rgba(110,180,255,.35) 0%, rgba(20,60,160,.18) 45%, transparent 75%);
   }
   .poster-slice.bottom { margin-top:22px; }
+
+  .rank .names { position:relative; }
+  .rank.diamond .names { max-height:168px; }
+  .rank.sales .names { max-height:252px; }
+  .names-track { width:100%; }
+  .names-track .nm { padding:3px 0; }
+  .names-track.scrolling { animation: namesUp linear infinite; }
+  @keyframes namesUp { from { transform:translateY(0); } to { transform:translateY(-50%); } }
+  .rank .names.fade::before, .rank .names.fade::after {
+    content:""; position:absolute; left:0; right:0; height:26px; z-index:2; pointer-events:none;
+  }
+  .rank .names.fade::before { top:0; background:linear-gradient(180deg,#fffdf4,transparent); }
+  .rank .names.fade::after { bottom:0; background:linear-gradient(0deg,#fdf0cd,transparent); }
   .total-count-wrap { text-align:center; margin-top:16px; }
   .total-count {
     display:inline-block; white-space:nowrap;
@@ -322,8 +335,31 @@
   /* ---------- render names ---------- */
   function render(d){
     document.getElementById("namesRose").textContent    = d.rose.join("  ·  ");
-    document.getElementById("namesDiamond").textContent = d.diamond.join("  ·  ");
-    document.getElementById("namesSales").textContent   = d.sales.join("  ·  ");
+    function nameTicker(el, arr){
+      el.innerHTML = "";
+      el.classList.remove("fade");
+      var track = document.createElement("div");
+      track.className = "names-track";
+      arr.forEach(function(n){
+        var div = document.createElement("div");
+        div.className = "nm";
+        div.textContent = n;
+        track.appendChild(div);
+      });
+      el.appendChild(track);
+      requestAnimationFrame(function(){
+        var contentH = track.scrollHeight;
+        var viewH = el.clientHeight;
+        if(contentH > viewH + 4){
+          track.innerHTML += track.innerHTML;
+          el.classList.add("fade");
+          track.classList.add("scrolling");
+          track.style.animationDuration = Math.max(8, contentH / 26) + "s";
+        }
+      });
+    }
+    nameTicker(document.getElementById("namesDiamond"), d.diamond);
+    nameTicker(document.getElementById("namesSales"), d.sales);
     var total = d.rose.length + d.diamond.length + d.sales.length;
     document.getElementById("totalCount").textContent = "🎉 Total Promotions : " + total + "";
     var dl = document.getElementById("dateLine");
