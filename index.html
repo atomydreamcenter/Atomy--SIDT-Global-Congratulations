@@ -125,7 +125,7 @@
   }
   .rank.rose .names    { font-size:clamp(22px,6.6vw,30px); padding:22px 14px; }
   .rank.diamond .names { font-size:clamp(18px,5.4vw,24px); line-height:1.6; padding:20px 14px; }
-  .rank.sales .names   { font-size:clamp(15px,4.4vw,17.5px); font-weight:600; line-height:1.75; padding:20px 14px; }
+  .rank.sales .names   { font-size:clamp(13.5px,3.9vw,15.5px); font-weight:600; line-height:1.5; padding:14px 10px; }
 
   .letsgo {
     margin-top:26px; text-align:center; padding:18px 12px 16px; border-radius:16px;
@@ -156,9 +156,11 @@
 
   .rank .names { position:relative; }
   .rank.diamond .names { max-height:168px; }
-  .rank.sales .names { max-height:252px; }
+  .rank.sales .names { max-height:170px; }
   .names-track { width:100%; }
   .names-track .nm { padding:3px 0; }
+  .rank.sales .names-track { display:grid; grid-template-columns:1fr 1fr; column-gap:10px; }
+  .rank.sales .names-track .nm { padding:4px 0; }
   .names-track.scrolling { animation: namesUp linear infinite; }
   @keyframes namesUp { from { transform:translateY(0); } to { transform:translateY(-50%); } }
   .rank .names.fade::before, .rank .names.fade::after {
@@ -346,6 +348,11 @@
         div.textContent = n;
         track.appendChild(div);
       });
+      if(el.id === "namesSales" && arr.length % 2 === 1){
+        var pad = document.createElement("div");
+        pad.className = "nm";
+        track.appendChild(pad);
+      }
       el.appendChild(track);
       requestAnimationFrame(function(){
         var contentH = track.scrollHeight;
