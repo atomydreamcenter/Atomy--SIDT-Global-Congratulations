@@ -158,7 +158,8 @@
   .rank.diamond .names { max-height:168px; }
   .rank.sales .names { max-height:170px; }
   .names-track { width:100%; }
-  .names-track .nm { padding:3px 0; }
+  .names-track .nm { padding:3px 0; white-space:nowrap; }
+  .rank.rose .names { white-space:nowrap; }
   .rank.sales .names-track { display:grid; grid-template-columns:1fr 1fr; column-gap:10px; }
   .rank.sales .names-track .nm { padding:4px 0; }
   .names-track.scrolling { animation: namesUp linear infinite; }
@@ -335,6 +336,27 @@
   }
 
   /* ---------- render names ---------- */
+
+  function fitOneLine(el, minPx){
+    if(!el) return;
+    el.style.fontSize = "";
+    var size = parseFloat(getComputedStyle(el).fontSize);
+    var guard = 0;
+    while(el.scrollWidth > el.clientWidth && size > minPx && guard < 40){
+      size -= 0.5;
+      el.style.fontSize = size + "px";
+      guard++;
+    }
+    if(el.scrollWidth > el.clientWidth){ el.style.whiteSpace = "normal"; }
+    else { el.style.whiteSpace = "nowrap"; }
+  }
+  function fitAllNames(){
+    fitOneLine(document.getElementById("namesRose"), 13);
+    document.querySelectorAll(".names-track .nm").forEach(function(nm){
+      if(nm.textContent.trim()) fitOneLine(nm, 11);
+    });
+  }
+  window.addEventListener("resize", fitAllNames);
   function render(d){
     document.getElementById("namesRose").textContent    = d.rose.join("  ·  ");
     function nameTicker(el, arr){
@@ -367,6 +389,7 @@
     }
     nameTicker(document.getElementById("namesDiamond"), d.diamond);
     nameTicker(document.getElementById("namesSales"), d.sales);
+    requestAnimationFrame(fitAllNames);
     var total = d.rose.length + d.diamond.length + d.sales.length;
     document.getElementById("totalCount").textContent = "🎉 Total Promotions : " + total + "";
     var dl = document.getElementById("dateLine");
