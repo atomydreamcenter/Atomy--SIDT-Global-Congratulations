@@ -204,6 +204,7 @@
 <body>
 <div class="sparkles" id="sparkles"></div>
 <canvas id="confetti"></canvas>
+<audio id="bgMusic" src="music.mp3" preload="auto" loop></audio>
 
 <div class="wrap">
 
@@ -269,6 +270,7 @@
     <div class="actions">
       <button class="celebrate-btn" id="btnCelebrate" type="button">🎉 Celebrate again</button><br>
       <span class="back-link" id="backLink">← Back to logo</span>
+      <div style="margin-top:14px;font-size:11px;color:#8fa8d8;">Music: "Carefree" by Kevin MacLeod (incompetech.com) — CC BY 4.0</div>
     </div>
   </section>
 
@@ -400,11 +402,19 @@
       if(withConfetti) celebrate();
     }, 480);
   }
+  var bgMusic = document.getElementById("bgMusic");
+  function playMusic(){
+    if(bgMusic && bgMusic.paused){ bgMusic.currentTime = 0; bgMusic.play().catch(function(){}); }
+  }
   cover.addEventListener("click", function(e){
     burst(e.clientX || innerWidth/2, e.clientY || innerHeight/2, 120);
+    playMusic();
     openPoster(true);
   });
-  document.getElementById("btnCelebrate").addEventListener("click", celebrate);
+  document.getElementById("btnCelebrate").addEventListener("click", function(){
+    celebrate();
+    if(bgMusic){ bgMusic.currentTime = 0; bgMusic.play().catch(function(){}); }
+  });
   document.getElementById("backLink").addEventListener("click", function(){
     opened = false;
     poster.classList.remove("show");
