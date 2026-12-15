@@ -123,8 +123,8 @@
     padding:16px 14px; color:#2a1c05; font-weight:700; line-height:1.5;
     background:linear-gradient(180deg,#fffdf4,#fdf0cd);
   }
-  .rank.rose .names    { font-size:clamp(18px,5.2vw,23px); padding:18px 12px; }
-  .rank.diamond .names { font-size:clamp(18px,5.4vw,24px); line-height:1.6; padding:20px 14px; }
+  .rank.rose .names    { font-size:clamp(16px,4.8vw,20px); padding:16px 12px; align-items:center; }
+  .rank.diamond .names { font-size:clamp(15px,4.5vw,19px); line-height:1.55; padding:14px; }
   .rank.sales .names   { font-size:clamp(13.5px,3.9vw,15.5px); font-weight:600; line-height:1.5; padding:14px 10px; }
 
   .letsgo {
@@ -169,6 +169,13 @@
   }
   .rank .names.fade::before { top:0; background:linear-gradient(180deg,#fffdf4,transparent); }
   .rank .names.fade::after { bottom:0; background:linear-gradient(0deg,#fdf0cd,transparent); }
+
+  .label-title {
+    position:absolute; left:0; right:0; bottom:8px; z-index:3; text-align:center;
+    font-size:clamp(15px,4.6vw,21px); font-weight:900; font-style:italic; line-height:1.15;
+    color:#ffe98a; text-shadow:0 2px 6px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.7);
+    pointer-events:none;
+  }
   .total-count-wrap { text-align:center; margin-top:16px; }
   .total-count {
     display:inline-block; white-space:nowrap;
@@ -265,17 +272,17 @@
     <div class="date-line" id="dateLine"></div>
 
     <div class="rank rose">
-      <div class="label"><img src="label-rose.jpg" alt="Sharon Rose Master"></div>
+      <div class="label"><img src="label-rose.jpg" alt="Sharon Rose Master"><div class="label-title">Sharon Rose<br>Master</div></div>
       <div class="names" id="namesRose"></div>
     </div>
 
     <div class="rank diamond">
-      <div class="label"><img src="label-diamond.jpg" alt="Diamond Master"></div>
+      <div class="label"><img src="label-diamond.jpg" alt="Diamond Master"><div class="label-title">Diamond<br>Master</div></div>
       <div class="names" id="namesDiamond"></div>
     </div>
 
     <div class="rank sales">
-      <div class="label"><img src="label-sales.jpg" alt="Sales Master"></div>
+      <div class="label"><img src="label-sales.jpg" alt="Sales Master"><div class="label-title">Sales<br>Master</div></div>
       <div class="names" id="namesSales"></div>
     </div>
 
@@ -357,7 +364,9 @@
     });
   }
   window.addEventListener("resize", fitAllNames);
+  var lastData = null;
   function render(d){
+    lastData = d;
     document.getElementById("namesRose").textContent    = d.rose.join("  ·  ");
     function nameTicker(el, arr){
       el.innerHTML = "";
@@ -465,10 +474,12 @@
       cover.style.display = "none";
       poster.classList.add("show");
       window.scrollTo(0,0);
+      if(lastData) render(lastData);
       if(withConfetti) celebrate();
     }, 480);
   }
   var bgMusic = document.getElementById("bgMusic");
+  if(bgMusic) bgMusic.volume = 0.35;
   function playMusic(){
     if(bgMusic && bgMusic.paused){ bgMusic.currentTime = 0; bgMusic.play().catch(function(){}); }
   }
@@ -512,9 +523,9 @@
       return { date:inDate.value.trim(), rose:lines(inRose), diamond:lines(inDiamond), sales:lines(inSales) };
     }
     document.getElementById("btnPreview").addEventListener("click", function(){
-      render(collect());
       cover.style.display = "none";
       poster.classList.add("show"); opened = true;
+      render(collect());
       poster.scrollIntoView({behavior:"smooth"});
       celebrate();
     });
@@ -552,6 +563,7 @@
     cover.style.display = "none";
     poster.classList.add("show");
     opened = true;
+    if(lastData) render(lastData);
   }
 })();
 </script>
