@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Congratulations! Sharon Rose Master</title>
+<meta property="og:title" content="Congratulations! Our First Sharon Rose Master">
+<meta property="og:description" content="Strategic Imperial Dream Team — Atomy Dream Center">
+<meta property="og:type" content="website">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { min-height:100%; }
+  body { font-family:Georgia,"Times New Roman","Apple SD Gothic Neo","Malgun Gothic",serif;
+    background:radial-gradient(120% 90% at 50% 0%,#123a8f 0%,#0a1f5c 42%,#050f33 78%,#03081f 100%);
+    color:#fff; overflow-x:hidden; }
+  .wrap { max-width:520px; margin:0 auto; position:relative; padding:0 14px 40px; }
+  .sparkles { position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .sparkles span { position:absolute; border-radius:50%; background:#ffe9a8;
+    box-shadow:0 0 6px 2px rgba(255,215,110,.85); animation:twinkle 2.6s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100%{opacity:.12;transform:scale(.6)} 50%{opacity:1;transform:scale(1.25)} }
+  #cover { min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; cursor:pointer; position:relative; z-index:2; padding:28px 0;
+    transition:opacity .55s ease, transform .55s ease; }
+  #cover.leaving { opacity:0; transform:scale(1.14); pointer-events:none; }
+  .logo-ring { position:relative; width:min(78vw,400px); aspect-ratio:1/1; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; }
+  .logo-ring::before { content:""; position:absolute; inset:-9px; border-radius:50%;
+    background:conic-gradient(from 0deg,transparent 0deg,#ffd75e 55deg,#fff6cf 90deg,transparent 140deg,transparent 180deg,#6db3ff 235deg,#eaf4ff 270deg,transparent 320deg);
+    animation:spin 7s linear infinite;
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));
+            mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px)); }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .logo-ring img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:block;
+    border:3px solid rgba(255,215,94,.9); animation:pulseGlow 2.8s ease-in-out infinite; }
+  @keyframes pulseGlow {
+    0%,100%{ box-shadow:0 0 26px 4px rgba(255,199,64,.45),0 0 70px 14px rgba(70,140,255,.35); transform:scale(1); }
+    50%{ box-shadow:0 0 44px 12px rgba(255,199,64,.8),0 0 110px 26px rgba(70,140,255,.55); transform:scale(1.025); } }
+  .cover-team { margin-top:30px; font-size:clamp(22px,6vw,30px); font-weight:700; letter-spacing:.5px;
+    background:linear-gradient(180deg,#fff8dc,#ffd75e 55%,#c9930a);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 2px 6px rgba(0,0,0,.55)); }
+  .cover-tap { margin-top:16px; font-size:clamp(15px,4.4vw,18px); color:#dbeaff; line-height:1.55;
+    animation:tapPulse 1.7s ease-in-out infinite; }
+  @keyframes tapPulse { 0%,100%{opacity:.55;transform:translateY(0)} 50%{opacity:1;transform:translateY(-3px)} }
+  #poster { display:none; position:relative; z-index:2; padding-top:18px; }
+  #poster.show { display:block; animation:posterIn .8s cubic-bezier(.2,.9,.3,1.15) both; }
+  @keyframes posterIn { from{opacity:0;transform:scale(.86) translateY(26px)} to{opacity:1;transform:scale(1) translateY(0)} }
+  .top-media { width:100%; display:block; border-radius:16px; }
+  .card { margin-top:18px; border-radius:22px; position:relative; text-align:center; padding:28px 18px 32px;
+    border:2px solid rgba(255,215,94,.85);
+    box-shadow:0 0 38px rgba(255,190,60,.4), inset 0 0 44px rgba(255,215,94,.1);
+    background:linear-gradient(180deg,#1a2f66,#0d1c44); overflow:hidden; }
+  .card::before { content:""; position:absolute; inset:8px; border:1px solid rgba(255,215,94,.5);
+    border-radius:16px; pointer-events:none; }
+  .card::after { content:""; position:absolute; top:-60%; left:-30%; width:55%; height:220%;
+    background:linear-gradient(100deg,transparent,rgba(255,240,190,.16),transparent);
+    transform:rotate(18deg); animation:shine 4.2s ease-in-out infinite; pointer-events:none; }
+  @keyframes shine { 0%,55%{left:-45%} 85%,100%{left:120%} }
+  .fanfare { font-size:26px; letter-spacing:6px; }
+  .first { margin-top:10px; font-size:clamp(15px,4.4vw,19px); letter-spacing:6px; color:#ffe9a8; }
+  .rank { margin-top:8px; font-size:clamp(36px,10.5vw,54px); font-weight:900; font-style:italic; line-height:1.18;
+    background:linear-gradient(180deg,#fffbe8 0%,#ffe98a 30%,#f5b921 55%,#fff0b3 75%,#c9930a 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 3px 3px rgba(90,50,0,.65)) drop-shadow(0 0 18px rgba(255,199,64,.5)); }
+  .rose-img { margin:18px auto 2px; width:min(82%,350px); display:block; border-radius:14px;
+    -webkit-mask-image:radial-gradient(ellipse 92% 92% at 50% 50%,#000 72%,transparent 100%);
+            mask-image:radial-gradient(ellipse 92% 92% at 50% 50%,#000 72%,transparent 100%); }
+  .divider { margin:16px auto 2px; width:74%; height:2px;
+    background:linear-gradient(90deg,transparent,#ffd75e,transparent); }
+  .name-label { margin-top:14px; font-size:14px; letter-spacing:4px; color:#cfe0ff; }
+  .name { margin-top:8px; font-weight:bold; line-height:1.25; color:#fff; white-space:nowrap;
+    text-shadow:0 0 20px rgba(255,215,94,.85),0 2px 6px rgba(0,0,0,.6);
+    animation:nameIn 1.1s cubic-bezier(.2,.9,.3,1.3) .35s both; }
+  @keyframes nameIn { from{opacity:0;transform:scale(.6)} to{opacity:1;transform:scale(1)} }
+  .msg { margin:18px 6px 0; font-size:clamp(15px,4.4vw,18px); line-height:1.65; color:#e8efff; font-style:italic; }
+  .date { margin-top:16px; font-size:16px; color:#ffe9a8; letter-spacing:1px; }
+  .bottom-media { width:100%; display:block; margin-top:18px; border-radius:16px; }
+  .btns { text-align:center; margin-top:20px; }
+  .btn { display:inline-block; margin:0 6px; padding:12px 22px; border-radius:999px; border:2px solid #ffd75e;
+    background:linear-gradient(180deg,#ffe9a8,#f5c542); color:#3a2a00; font-size:16px; font-weight:bold;
+    font-family:inherit; cursor:pointer; }
+  .btn.ghost { background:transparent; color:#ffe9a8; }
+  .credit { text-align:center; margin-top:16px; font-size:11px; color:#8fa8d8; }
+  .confetti { position:fixed; top:-14px; z-index:50; pointer-events:none; animation:fall linear forwards; }
+  @keyframes fall { to { transform:translateY(112vh) rotate(720deg); } }
+  #admin { display:none; margin:16px 0; padding:18px; background:#fff; color:#222; border-radius:14px;
+    font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; position:relative; z-index:3; }
+  #admin h2 { font-size:19px; margin-bottom:6px; }
+  #admin label { display:block; font-size:14px; font-weight:bold; margin:14px 0 6px; }
+  #admin input { width:100%; padding:11px; font-size:16px; border:1px solid #bbb; border-radius:9px; }
+  #admin .row { display:flex; gap:8px; margin-top:16px; }
+  #admin button { flex:1; padding:12px 8px; font-size:15px; font-weight:bold; border:none; border-radius:9px; cursor:pointer; }
+  #btnApply { background:#1f7a3d; color:#fff; }
+  #btnLink { background:#1f3864; color:#fff; }
+  #adminMsg { margin-top:12px; font-size:14px; color:#1f7a3d; word-break:break-all; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="sparkles" id="sparkles"></div>
+<div class="wrap">
+  <div id="admin">
+    <h2>🌹 샤론로즈 마스터 축하카드 편집</h2>
+    <label>승급자 이름</label>
+    <input id="inName" type="text" placeholder="예: Jane Jueunlyu Ro">
+    <label>날짜 문구 (선택)</label>
+    <input id="inDate" type="text" placeholder="예: December 2026">
+    <div class="row">
+      <button id="btnApply">적용하기</button>
+      <button id="btnLink">공유 링크 만들기</button>
+    </div>
+    <div id="adminMsg"></div>
+  </div>
+  <div id="cover">
+    <div class="logo-ring"><img src="logo.jpg" alt="Strategic Imperial Dream Team"></div>
+    <div class="cover-team">Strategic Imperial<br>Dream Team</div>
+    <div class="cover-tap">👆 Tap to Open<br>눌러서 열어보세요</div>
+  </div>
+  <div id="poster">
+    <video class="top-media" src="top-v12.mp4" poster="top.jpg" autoplay muted loop playsinline></video>
+    <div class="card">
+      <div class="fanfare">🎺 ✨ 🎉 ✨ 🎺</div>
+      <div class="first">OUR FIRST</div>
+      <div class="rank">Sharon Rose<br>Master</div>
+      <img class="rose-img" src="label-rose.jpg" alt="Sharon Rose Master">
+      <div class="divider"></div>
+      <div class="name-label">CONGRATULATIONS</div>
+      <div class="name" id="nameOut">Jane Jueunlyu Ro</div>
+      <div class="msg">"Your achievement opens a new chapter<br>for our whole team.<br>We are so proud of you!"</div>
+      <div class="date" id="dateOut"></div>
+    </div>
+    <img class="bottom-media" src="bottom.jpg" alt="Let's Go Imperial">
+    <div class="btns">
+      <button class="btn" id="btnAgain">🎉 Celebrate again</button>
+      <button class="btn ghost" id="btnBack">← Back to logo</button>
+    </div>
+    <div class="credit">Music: "We Wish You a Merry Christmas" — Jingle Punks</div>
+  </div>
+  <audio id="bgMusic" src="music-v3.mp3" preload="auto" loop></audio>
+</div>
+<script>
+  var sp = document.getElementById("sparkles");
+  for (var i = 0; i < 70; i++) {
+    var s = document.createElement("span");
+    var sz = 2 + Math.random() * 3;
+    s.style.width = sz + "px"; s.style.height = sz + "px";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.animationDelay = (Math.random() * 2.6) + "s";
+    sp.appendChild(s);
+  }
+  var cover = document.getElementById("cover"),
+      poster = document.getElementById("poster"),
+      bgMusic = document.getElementById("bgMusic"),
+      nameOut = document.getElementById("nameOut"),
+      dateOut = document.getElementById("dateOut"),
+      params = new URLSearchParams(location.search);
+  function fitName() {
+    var size = 46;
+    nameOut.style.fontSize = size + "px";
+    while (nameOut.scrollWidth > nameOut.clientWidth && size > 18) {
+      size -= 2; nameOut.style.fontSize = size + "px";
+    }
+  }
+  function apply(name, date) {
+    if (name) nameOut.textContent = name;
+    dateOut.textContent = date || "";
+    dateOut.style.display = date ? "block" : "none";
+    document.title = "Congratulations! " + nameOut.textContent + " — Sharon Rose Master";
+    fitName();
+  }
+  apply(params.get("name") || localStorage.getItem("sr_name") || "",
+        params.get("date") || localStorage.getItem("sr_date") || "December 2026");
+  function confetti() {
+    var colors = ["#ffd75e","#ff8fb3","#7ec8ff","#ffffff","#ffb347"];
+    for (var i = 0; i < 110; i++) {
+      var c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.width = (6 + Math.random() * 7) + "px";
+      c.style.height = (8 + Math.random() * 9) + "px";
+      c.style.background = colors[i % colors.length];
+      c.style.borderRadius = Math.random() > .5 ? "50%" : "2px";
+      c.style.animationDuration = (2.2 + Math.random() * 2.4) + "s";
+      c.style.animationDelay = (Math.random() * .6) + "s";
+      document.body.appendChild(c);
+      setTimeout(function(el){ return function(){ el.remove(); }; }(c), 5600);
+    }
+  }
+  function fanfare() {
+    try {
+      var ctx = new (window.AudioContext || window.webkitAudioContext)();
+      var notes = [523.25, 523.25, 523.25, 659.25, 783.99, 1046.5];
+      var times = [0, .16, .32, .48, .72, 1.0];
+      notes.forEach(function(freq, idx) {
+        var t = ctx.currentTime + times[idx];
+        [0, 4].forEach(function(det) {
+          var osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
+          osc.type = "sawtooth"; osc.frequency.value = freq; osc.detune.value = det;
+          filter.type = "lowpass"; filter.frequency.value = 2600;
+          gain.gain.setValueAtTime(0, t);
+          gain.gain.linearRampToValueAtTime(.14, t + .03);
+          gain.gain.setValueAtTime(.14, t + (idx === notes.length - 1 ? .85 : .13));
+          gain.gain.exponentialRampToValueAtTime(.001, t + (idx === notes.length - 1 ? 1.15 : .2));
+          osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 1.3);
+        });
+      });
+    } catch (e) {}
+  }
+  function celebrate() {
+    fanfare();
+    confetti();
+    if (bgMusic) {
+      bgMusic.volume = 0.21;
+      bgMusic.currentTime = 0;
+      setTimeout(function(){ bgMusic.play().catch(function(){}); }, 900);
+    }
+  }
+  function openPoster() {
+    cover.classList.add("leaving");
+    setTimeout(function(){
+      cover.style.display = "none";
+      poster.classList.add("show");
+      fitName();
+      celebrate();
+      window.scrollTo(0, 0);
+    }, 420);
+  }
+  cover.addEventListener("click", openPoster);
+  document.getElementById("btnAgain").addEventListener("click", celebrate);
+  document.getElementById("btnBack").addEventListener("click", function(){
+    poster.classList.remove("show");
+    cover.style.display = "flex";
+    cover.classList.remove("leaving");
+    if (bgMusic) bgMusic.pause();
+  });
+  if (params.get("open") === "1") openPoster();
+  if (params.get("admin") === "1") {
+    var admin = document.getElementById("admin");
+    admin.style.display = "block";
+    var inName = document.getElementById("inName"),
+        inDate = document.getElementById("inDate"),
+        msg = document.getElementById("adminMsg");
+    inName.value = nameOut.textContent;
+    inDate.value = dateOut.textContent;
+    document.getElementById("btnApply").addEventListener("click", function(){
+      localStorage.setItem("sr_name", inName.value.trim());
+      localStorage.setItem("sr_date", inDate.value.trim());
+      apply(inName.value.trim(), inDate.value.trim());
+      msg.textContent = "적용됐어요. 아래 로고를 눌러 확인하세요.";
+    });
+    document.getElementById("btnLink").addEventListener("click", function(){
+      var url = location.origin + location.pathname +
+        "?name=" + encodeURIComponent(inName.value.trim()) +
+        (inDate.value.trim() ? "&date=" + encodeURIComponent(inDate.value.trim()) : "");
+      msg.textContent = "공유 링크가 복사됐어요: " + url;
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function(){});
+    });
+  }
+</script>
+</body>
+</html>
