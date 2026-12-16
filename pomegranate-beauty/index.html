@@ -319,11 +319,10 @@
     <div class="contact-lines">
       <div class="row"><span class="lbl">KakaoTalk</span><span>blue4world</span></div>
       <div class="row"><span class="lbl">WhatsApp</span><span>blue4world</span></div>
-      <div class="row"><span class="lbl" data-i18n="addrLabel">Address</span><span>3213-A Corporate Ct, Ellicott City, MD 21042</span></div>
       <div class="row"><span class="lbl" data-i18n="emailLabel">Email</span><a href="mailto:atomydreamcenter@gmail.com">atomydreamcenter@gmail.com</a></div>
     </div>
     <div class="qr-box">
-      <img id="qrImg" width="180" height="180" alt="QR code for free membership signup" data-fallback="qr-signup.png" />
+      <a id="qrLink" href="#" target="_blank" rel="noopener"><img id="qrImg" width="180" height="180" alt="QR code for free membership signup" data-fallback="qr-signup.png" /></a>
       <p class="qr-cap" data-i18n="qrCap">Scan to sign up for free membership</p>
     </div>
   </section>
@@ -678,6 +677,7 @@ function initButtons(){
   }
   const signup = document.getElementById("signupBtn");
   signup.href = CONFIG.signupUrl;
+  document.getElementById("qrLink").href = CONFIG.signupUrl;
 
   // QR code generated from CONFIG.signupUrl so it stays in sync.
   // If the QR API is unreachable, fall back to the bundled QR image
