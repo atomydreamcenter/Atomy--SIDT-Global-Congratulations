@@ -125,7 +125,7 @@
   }
   .rank.rose .names    { font-size:clamp(15px,4.5vw,19px); line-height:1.55; padding:14px; }
   .rank.diamond .names { font-size:clamp(15px,4.5vw,19px); line-height:1.55; padding:14px; }
-  .rank.sales .names   { font-size:clamp(13.5px,3.9vw,15.5px); font-weight:600; line-height:1.5; padding:14px 10px; }
+  .rank.sales .names   { font-size:clamp(13px,3.6vw,15px); font-weight:600; line-height:1.5; padding:14px; }
 
   .letsgo {
     margin-top:26px; text-align:center; padding:18px 12px 16px; border-radius:16px;
@@ -160,8 +160,7 @@
   .rank.sales .names { max-height:170px; }
   .names-track { width:100%; }
   .names-track .nm { padding:3px 0; white-space:nowrap; }
-  .rank.sales .names-track { display:grid; grid-template-columns:1fr 1fr; column-gap:10px; }
-  .rank.sales .names-track .nm { padding:4px 0; }
+  .rank.sales .names-track .nm { padding:2px 0; white-space:nowrap; }
   .names-track.scrolling { animation: namesUp linear infinite; }
   @keyframes namesUp { from { transform:translateY(0); } to { transform:translateY(-50%); } }
   .rank .names.fade::before, .rank .names.fade::after {
