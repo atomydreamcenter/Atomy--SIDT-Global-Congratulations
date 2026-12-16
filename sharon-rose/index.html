@@ -133,8 +133,11 @@
     <textarea id="inMsg" rows="5" placeholder="축하 메시지를 쓰세요"></textarea>
     <label>날짜 문구 (선택)</label>
     <input id="inDate" type="text" placeholder="예: December 2026">
+    <label>GitHub 저장 키 (처음 한 번만 입력)</label>
+    <input id="inToken" type="password" placeholder="github_pat_...">
     <div class="row">
       <button id="btnApply">적용하기</button>
+      <button id="btnSave" style="background:#1f7a3d;color:#fff">깃허브에 저장</button>
       <button id="btnLink">공유 링크 만들기</button>
     </div>
     <div id="adminMsg"></div>
@@ -296,6 +299,22 @@
   msgModal.addEventListener("click", function(e){
     if (e.target === msgModal) msgModal.classList.remove("show");
   });
+
+  /* 저장된 카드 내용 불러오기 (이름·메시지·날짜) */
+  if (!params.get("name") && !params.get("msg")) {
+    fetch("card.json?t=" + Date.now()).then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if (!d) return;
+        apply(d.name || "", d.date || "December 2026");
+        setMsg(d.msg || "");
+        var inName2 = document.getElementById("inName"),
+            inMsg2 = document.getElementById("inMsg"),
+            inDate2 = document.getElementById("inDate");
+        if (inName2 && d.name) inName2.value = d.name;
+        if (inMsg2 && d.msg) inMsg2.value = d.msg;
+        if (inDate2 && d.date) inDate2.value = d.date;
+      }).catch(function(){});
+  }
   if (params.get("open") === "1") openPoster();
   if (params.get("admin") === "1") {
     var admin = document.getElementById("admin");
@@ -314,6 +333,38 @@
       setMsg(inMsg.value.trim());
       apply(inName.value.trim(), inDate.value.trim());
       msg.textContent = "적용됐어요. 아래 로고를 눌러 확인하세요.";
+    });
+
+    var inToken = document.getElementById("inToken");
+    inToken.value = localStorage.getItem("sidt_gh_token") || "";
+    document.getElementById("btnSave").addEventListener("click", function(){
+      var token = inToken.value.trim();
+      if (!token) { msg.textContent = "GitHub 저장 키를 먼저 넣어 주세요."; return; }
+      localStorage.setItem("sidt_gh_token", token);
+      var data = { name: inName.value.trim(), msg: inMsg.value.trim(), date: inDate.value.trim() };
+      var api = "https://api.github.com/repos/atomydreamcenter/Atomy--SIDT-Global-Congratulations/contents/sharon-rose/card.json";
+      var headers = { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" };
+      msg.textContent = "저장 중...";
+      fetch(api + "?ref=main", { headers: headers })
+        .then(function(r){ return r.ok ? r.json() : {}; })
+        .then(function(cur){
+          var body = { message: "Update Sharon Rose card", branch: "main",
+            content: btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2)))) };
+          if (cur.sha) body.sha = cur.sha;
+          return fetch(api, { method: "PUT", headers: headers, body: JSON.stringify(body) });
+        })
+        .then(function(r){
+          if (r.ok) {
+            localStorage.setItem("sr_name", data.name);
+            localStorage.setItem("sr_msg", data.msg);
+            localStorage.setItem("sr_date", data.date);
+            apply(data.name, data.date); setMsg(data.msg);
+            msg.textContent = "저장됐습니다! 약 1분 뒤 기본 링크에 반영돼요.";
+          } else {
+            msg.textContent = "저장 실패 (" + r.status + "). 저장 키를 확인해 주세요.";
+          }
+        })
+        .catch(function(){ msg.textContent = "저장 실패. 인터넷 연결을 확인해 주세요."; });
     });
     document.getElementById("btnLink").addEventListener("click", function(){
       var url = location.origin + location.pathname +
