@@ -261,7 +261,7 @@
     if (bgMusic) {
       bgMusic.volume = 0.21;
       bgMusic.currentTime = 0;
-      setTimeout(function(){ bgMusic.play().catch(function(){}); }, 900);
+      bgMusic.play().catch(function(){});
     }
   }
   function openPoster() {
