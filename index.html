@@ -264,6 +264,7 @@
       <button id="btnCopy" type="button">링크 복사</button>
     </div>
     <div id="adminMsg"></div>
+    <p class="hint" id="clickCount" style="margin-top:14px;font-size:15px;font-weight:700;color:#0a2a5e"></p>
   </section>
 
   <!-- SCREEN 1 : COVER -->
@@ -499,6 +500,9 @@
     if(bgMusic && bgMusic.paused){ bgMusic.currentTime = 0; bgMusic.play().catch(function(){}); }
   }
   cover.addEventListener("click", function(e){
+    if (new URLSearchParams(location.search).get("admin") !== "1") {
+      fetch("https://abacus.jasoncameron.dev/hit/atomydreamcenter-sidt/logo-clicks").catch(function(){});
+    }
     burst(e.clientX || innerWidth/2, e.clientY || innerHeight/2, 120);
     playMusic();
     openPoster(true);
@@ -520,6 +524,12 @@
   var isAdmin = params.get("admin") === "1";
   if(isAdmin){
     document.getElementById("admin").classList.add("show");
+    fetch("https://abacus.jasoncameron.dev/info/atomydreamcenter-sidt/logo-clicks")
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        document.getElementById("clickCount").textContent =
+          "👆 로고 클릭 수 (나만 보기): " + (d.value || 0) + "회";
+      }).catch(function(){});
     var inRose = document.getElementById("inRose"),
         inDiamond = document.getElementById("inDiamond"),
         inSales = document.getElementById("inSales"),
