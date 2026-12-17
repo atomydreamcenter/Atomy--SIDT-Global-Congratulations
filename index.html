@@ -523,13 +523,22 @@
   var params = new URLSearchParams(location.search);
   var isAdmin = params.get("admin") === "1";
   if(isAdmin){
-    document.getElementById("admin").classList.add("show");
+    (async function(){
+      var pw = prompt("관리자 비밀번호를 입력하세요");
+      var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw || ""));
+      var hex = Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join("");
+      if (hex !== "629f4cf9337b0d0c76f305d860f98894cfa8c279516b425747514ca8710deb97") { alert("비밀번호가 틀렸습니다."); return; }
+      document.getElementById("admin").classList.add("show");
+      showClickCount();
+    })();
+    function showClickCount(){
     fetch("https://abacus.jasoncameron.dev/info/atomydreamcenter-sidt/logo-clicks")
       .then(function(r){ return r.json(); })
       .then(function(d){
         document.getElementById("clickCount").textContent =
           "👆 로고 클릭 수 (나만 보기): " + (d.value || 0) + "회";
       }).catch(function(){});
+    }
     var inRose = document.getElementById("inRose"),
         inDiamond = document.getElementById("inDiamond"),
         inSales = document.getElementById("inSales"),
