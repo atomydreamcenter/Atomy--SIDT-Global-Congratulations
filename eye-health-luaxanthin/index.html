@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Atomy Eye Health Luaxanthin</title>
+<meta property="og:title" content="Atomy Eye Health Luaxanthin">
+<meta property="og:description" content="Lutein + Zeaxanthin + Astaxanthin for eye health. 90 softgels. $45.00 / 28,000 PV">
+<meta property="og:image" content="https://atomydreamcenter.github.io/Atomy--SIDT-Global-Congratulations/eye-health-luaxanthin/img1.jpg">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --sky:#4FA3FF;
+    --sky-dark:#2B7DE0;
+    --sky-soft:#EAF3FF;
+    --navy:#0A2A5E;
+    --gold:#C9A227;
+    --gold-soft:#FBF4DC;
+    --ink:#1B2A44;
+    --muted:#5B6B85;
+    --line:#E3EAF4;
+    --card:#FFFFFF;
+    --page:#F2F6FC;
+    --shadow:0 6px 24px rgba(10,42,94,.08);
+    --shadow-sm:0 2px 10px rgba(10,42,94,.07);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--page);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Arial,sans-serif;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,[role="button"],summary{min-height:2.75rem;}
+  .wrap{max-width:480px;margin:0 auto;padding:0 14px 28px;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.96);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(6px);
+  }
+  .topbar-in{
+    max-width:480px;margin:0 auto;padding:10px 14px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .brand{
+    font-size:.78rem;font-weight:800;letter-spacing:.14em;color:var(--navy);
+    white-space:nowrap;
+  }
+  .brand b{color:var(--gold);font-weight:800;}
+  .lang{display:flex;gap:6px;}
+  .lang button{
+    border:1.5px solid var(--line);background:#fff;color:var(--muted);
+    font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;
+    min-height:2.25rem;
+  }
+  .lang button.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:var(--card);border-radius:0 0 var(--radius) var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;margin:0 -14px;
+  }
+  .hero img{display:block;width:100%;height:auto;}
+  .hero-body{padding:20px 20px 22px;text-align:center;}
+  .hero-kicker{
+    display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.16em;
+    color:var(--sky-dark);background:var(--sky-soft);
+    padding:5px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  h1{
+    margin:0 0 8px;font-size:1.55rem;line-height:1.25;color:var(--navy);font-weight:800;
+  }
+  .subtitle{margin:0 0 16px;color:var(--muted);font-size:.95rem;}
+  .price-row{
+    display:flex;align-items:baseline;justify-content:center;gap:12px;flex-wrap:wrap;
+    margin-bottom:18px;
+  }
+  .price{font-size:1.9rem;font-weight:800;color:var(--navy);}
+  .pv{
+    font-size:.85rem;font-weight:800;color:#8a6d14;background:var(--gold-soft);
+    border:1px solid #EBD98F;padding:4px 12px;border-radius:999px;
+  }
+  .cta{display:flex;flex-direction:column;gap:10px;}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;padding:14px 16px;border-radius:14px;border:none;cursor:pointer;
+    font-size:1rem;font-weight:800;text-decoration:none;text-align:center;
+    min-height:3.25rem;
+  }
+  .btn-buy{background:linear-gradient(135deg,var(--sky),var(--sky-dark));color:#fff;box-shadow:0 6px 16px rgba(79,163,255,.35);}
+  .btn-buy.is-soon{background:#C7D3E4;color:#5B6B85;box-shadow:none;cursor:default;}
+  .btn-signup{background:#fff;color:var(--navy);border:2px solid var(--gold);}
+  .soon-note{font-size:.8rem;color:var(--muted);margin:2px 0 0;}
+
+  /* ---------- Sections / cards ---------- */
+  section.card{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-sm);
+    padding:20px;margin-top:16px;
+  }
+  .sec-title{
+    margin:0 0 14px;font-size:1.12rem;font-weight:800;color:var(--navy);
+    display:flex;align-items:center;gap:8px;
+  }
+  .sec-title::before{
+    content:"";width:5px;height:20px;border-radius:3px;background:var(--gold);flex:none;
+  }
+  ul.checks{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+  ul.checks li{
+    position:relative;padding:10px 12px 10px 38px;background:var(--sky-soft);
+    border-radius:12px;font-size:.93rem;
+  }
+  ul.checks li::before{
+    content:"✓";position:absolute;left:12px;top:9px;
+    width:18px;height:18px;border-radius:50%;background:var(--sky);color:#fff;
+    font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;
+  }
+
+  .point-tag{
+    display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.12em;
+    color:#fff;background:var(--navy);padding:5px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .point-tag.gold{background:var(--gold);color:#fff;}
+  .point-img{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:14px;}
+  .point h3{margin:0 0 8px;font-size:1.08rem;color:var(--navy);line-height:1.35;}
+  .point p{margin:0;color:var(--muted);font-size:.93rem;}
+  .flow{
+    margin-top:12px;padding:10px 12px;background:var(--gold-soft);border-radius:12px;
+    font-size:.85rem;font-weight:700;color:#7A5E0E;text-align:center;line-height:1.7;
+  }
+
+  /* ---------- Table ---------- */
+  table{width:100%;border-collapse:collapse;font-size:.93rem;}
+  th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);}
+  th{color:var(--navy);font-size:.8rem;letter-spacing:.04em;background:#F7FAFF;}
+  td.vol,th.vol{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  tr.total td{font-weight:800;color:var(--navy);border-bottom:none;background:#F7FAFF;}
+  .kv{display:flex;justify-content:space-between;padding:10px 8px 0;font-size:.95rem;}
+  .kv b{color:var(--navy);}
+
+  /* ---------- Steps ---------- */
+  ol.steps{list-style:none;margin:0;padding:0;counter-reset:step;display:grid;gap:10px;}
+  ol.steps li{
+    counter-increment:step;display:flex;gap:12px;align-items:flex-start;
+    padding:11px 12px;border:1px solid var(--line);border-radius:12px;font-size:.93rem;
+  }
+  ol.steps li::before{
+    content:counter(step);flex:none;width:26px;height:26px;border-radius:50%;
+    background:var(--navy);color:#fff;font-weight:800;font-size:.85rem;
+    display:flex;align-items:center;justify-content:center;margin-top:1px;
+  }
+  ol.steps b{color:var(--navy);}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;}
+  .faq-item:last-child{margin-bottom:0;}
+  .faq-q{
+    width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;
+    background:#fff;border:none;cursor:pointer;text-align:left;
+    padding:14px 16px;font-size:.95rem;font-weight:700;color:var(--navy);
+    font-family:inherit;min-height:3rem;
+  }
+  .faq-q .chev{flex:none;color:var(--sky-dark);font-size:1.1rem;transition:transform .25s;}
+  .faq-item.open .faq-q .chev{transform:rotate(180deg);}
+  .faq-a{display:none;padding:0 16px 16px;color:var(--muted);font-size:.92rem;}
+  .faq-item.open .faq-a{display:block;}
+  .faq-a p{margin:0;}
+
+  /* ---------- Contact ---------- */
+  .contact{text-align:center;}
+  .contact .sec-title{justify-content:flex-start;text-align:left;}
+  .contact-name{font-size:1.25rem;font-weight:800;color:var(--navy);margin:2px 0 2px;}
+  .contact-person{font-size:1rem;font-weight:700;color:var(--sky-dark);margin:0 0 14px;}
+  .contact-lines{display:grid;gap:8px;font-size:.93rem;margin-bottom:18px;text-align:left;}
+  .contact-lines .row{
+    display:flex;gap:10px;align-items:flex-start;background:#F7FAFF;
+    border-radius:12px;padding:10px 12px;
+  }
+  .contact-lines .lbl{flex:none;font-weight:800;color:var(--navy);min-width:86px;font-size:.82rem;padding-top:2px;}
+  .contact-lines a{color:var(--sky-dark);text-decoration:none;word-break:break-all;}
+  .qr-box{
+    display:inline-block;background:#fff;border:1px solid var(--line);
+    border-radius:16px;padding:14px;box-shadow:var(--shadow-sm);
+  }
+  .qr-box img{display:block;width:180px;height:180px;margin:0 auto;}
+  .qr-box a{display:block;text-align:center;}
+  .qr-cap{margin:10px 0 0;font-size:.85rem;color:var(--muted);font-weight:600;}
+
+  /* ---------- Footer ---------- */
+  .disclaimer{
+    margin-top:18px;font-size:.75rem;color:#8494AC;line-height:1.6;text-align:center;padding:0 6px;
+  }
+  footer{
+    margin-top:14px;text-align:center;padding:18px 10px 6px;
+    border-top:1px solid var(--line);
+  }
+  .slogan{
+    font-size:1rem;font-weight:800;letter-spacing:.1em;color:var(--navy);margin:0;
+  }
+  .slogan span{color:var(--gold);}
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translateX(-50%) translateY(16px);
+    background:var(--navy);color:#fff;font-size:.9rem;font-weight:600;
+    padding:12px 20px;border-radius:999px;box-shadow:0 10px 28px rgba(10,42,94,.3);
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;
+    max-width:88vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  @media (prefers-reduced-motion:reduce){
+    .toast,.faq-q .chev{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">ATOMY <b>SYNERGY</b></div>
+    <nav class="lang" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="ko">KO</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <img src="img1.jpg" alt="Atomy Eye Health Luaxanthin" />
+    <div class="hero-body">
+      <span class="hero-kicker" data-i18n="kicker">DE-AGING SKINCARE</span>
+      <h1 data-i18n="productName">Atomy Eye Health Luaxanthin</h1>
+      <p class="subtitle" data-i18n="subtitle">A premium 6-step de-aging routine powered by CellActive™ technology</p>
+      <div class="price-row">
+        <span class="price">$45.00</span>
+        <span class="pv">28,000 PV</span>
+      </div>
+      <div class="cta">
+        <a class="btn btn-buy" id="buyBtn" role="button" tabindex="0" data-i18n="buyNow">Buy Now</a>
+        <p class="soon-note" id="soonNote" data-i18n="comingSoon" hidden>Link coming soon</p>
+        <a class="btn btn-signup" id="signupBtn" href="#" target="_blank" rel="noopener" data-i18n="signup">Free Membership Signup</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECOMMENDED -->
+  <section class="card">
+    <h2 class="sec-title" data-i18n="recTitle">Recommended for</h2>
+    <ul class="checks" id="recList"></ul>
+  </section>
+
+  <!-- POINT 01 -->
+  <section class="card point">
+    <span class="point-tag">POINT 01</span>
+    <img class="point-img" src="img2.jpg" alt="Atomy Eye Health Luaxanthin bottle and box" />
+    <h3 data-i18n="p1Title">CellActive™ Code &amp; Smart Targeting</h3>
+    <p data-i18n="p1Body">Atomy's proprietary CellActive Code complex seeks out skin concerns and delivers active ingredients exactly where they are needed. The ampoule is concentrated with 30% Almight Code for intensive de-aging care.</p>
+  </section>
+
+  <!-- POINT 02 -->
+  <section class="card point">
+    <span class="point-tag gold">POINT 02</span>
+    <img class="point-img" src="img3.jpg" alt="Luaxanthin softgel" />
+    <h3 data-i18n="p2Title">4 Core Skin Science Technologies</h3>
+    <p data-i18n="p2Body">Built on patented skin science recognized with the IR52 Jang Young-sil Prize, NEP new-product certification, the King Sejong Prize, and selection as a Next-Generation World-Class Product.</p>
+  </section>
+
+  <!-- POINT 03 -->
+  <section class="card point">
+    <span class="point-tag">POINT 03</span>
+    <img class="point-img" src="img4.jpg" alt="Atomy Eye Health Luaxanthin box" />
+    <h3 data-i18n="p3Title">6-Step De-Aging System</h3>
+    <p data-i18n="p3Body">A complete routine that works in sequence — each step prepares the skin for the next, from the first toner to the final nutrition cream.</p>
+    <div class="flow" id="flowLine">Toner → Ampoule → Serum → Lotion → Eye-Complex → Nutrition Cream</div>
+  </section>
+
+  <!-- DETAILS -->
+  <section class="card">
+    <h2 class="sec-title" data-i18n="detailsTitle">Product Details</h2>
+    <table>
+      <thead>
+        <tr><th data-i18n="thItem">Set Contents</th><th class="vol" data-i18n="thVol">Volume</th></tr>
+      </thead>
+      <tbody id="detailsBody"></tbody>
+    </table>
+    <div class="kv"><span data-i18n="priceLabel">Price</span><b>$45.00</b></div>
+    <div class="kv"><span>PV</span><b>28,000 PV</b></div>
+  </section>
+
+  <!-- HOW TO USE -->
+  <section class="card">
+    <h2 class="sec-title" data-i18n="howTitle">How to Use</h2>
+    <ol class="steps" id="stepsList"></ol>
+  </section>
+
+  <!-- FAQ -->
+  <section class="card">
+    <h2 class="sec-title" data-i18n="faqTitle">FAQ</h2>
+    <div id="faqList"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="card contact">
+    <h2 class="sec-title" data-i18n="contactTitle">Contact</h2>
+    <p class="contact-name">Atomy Dream Center</p>
+    <p class="contact-person">Sang Soo Lee</p>
+    <div class="contact-lines">
+      <div class="row"><span class="lbl">KakaoTalk</span><span>blue4world</span></div>
+      <div class="row"><span class="lbl">WhatsApp</span><span>blue4world</span></div>
+      <div class="row"><span class="lbl" data-i18n="emailLabel">Email</span><a href="mailto:atomydreamcenter@gmail.com">atomydreamcenter@gmail.com</a></div>
+    </div>
+    <div class="qr-box">
+      <a id="qrLink" href="#" target="_blank" rel="noopener"><img id="qrImg" width="180" height="180" alt="QR code for free membership signup" data-fallback="qr-signup.png" /></a>
+      <p class="qr-cap" data-i18n="qrCap">Scan to sign up for free membership</p>
+    </div>
+  </section>
+
+  <p class="disclaimer" data-i18n="disclaimer">This is a cosmetic product. It is not intended to diagnose, treat, cure, or prevent any disease. Individual results may vary.</p>
+
+  <footer>
+    <p class="slogan">MY SUCCESS <span>=</span> YOUR SUCCESS.</p>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   CONFIG — Edit your links here.
+   buyUrl:    product purchase link. Leave empty ("") to show
+              the "Link coming soon" state on the Buy button.
+   signupUrl: free membership signup link. The QR code below
+              is generated from this URL automatically.
+   ============================================================ */
+const CONFIG = {
+  buyUrl: "https://atomy.page/9XGEulrr",
+  signupUrl: "https://us.atomy.com/gate/join/easyreg/v2/49931562"
+};
+
+const I18N = {
+ "en": {
+  "kicker": "EYE HEALTH SUPPORT",
+  "productName": "Atomy Eye Health Luaxanthin",
+  "subtitle": "Lutein + Zeaxanthin + Astaxanthin, with zinc and vitamin A — 90 plant-based softgels",
+  "buyNow": "Buy Now",
+  "comingSoon": "Link coming soon",
+  "signup": "Free Membership Signup",
+  "toastSoon": "The purchase link is coming soon.",
+  "recTitle": "Recommended for",
+  "rec": [
+   "Eyes that feel strained from screens and reading",
+   "Anyone who wants to support macular health",
+   "People concerned about eye fatigue in daily life",
+   "Anyone who wants simple once-a-day eye care"
+  ],
+  "p1Title": "Lutein + Zeaxanthin + Astaxanthin",
+  "p1Body": "Three complex ingredients to support eye health: lutein, zeaxanthin, and astaxanthin help support macular health and relieve eye fatigue.",
+  "p2Title": "With Zinc and Vitamin A",
+  "p2Body": "Formulated with zinc and vitamin A in addition to the three eye-health ingredients, for well-rounded daily eye nutrition.",
+  "p3Title": "One Small Softgel a Day",
+  "p3Body": "Small 300 mg plant-based softgels, just one a day. One bottle of 90 softgels is a full 3-month supply.",
+  "flow": "1 softgel daily · 90 softgels · 3-month supply",
+  "detailsTitle": "Product Details",
+  "thItem": "Set Contents",
+  "thVol": "Amount",
+  "items": [
+   [
+    "Softgels",
+    "90"
+   ],
+   [
+    "Each softgel",
+    "300 mg"
+   ],
+   [
+    "Suggested use",
+    "1 daily"
+   ]
+  ],
+  "totalLabel": "Total",
+  "priceLabel": "Price",
+  "howTitle": "How to Use",
+  "steps": [
+   [
+    "Take one daily",
+    "Take 1 softgel once a day with water."
+   ],
+   [
+    "Keep it consistent",
+    "Take it at the same time each day for steady eye care."
+   ],
+   [
+    "3-month supply",
+    "One bottle lasts about 3 months."
+   ]
+  ],
+  "faqTitle": "FAQ",
+  "faq": [
+   [
+    "How do I take it?",
+    "Take 1 softgel once a day with water."
+   ],
+   [
+    "How long does one bottle last?",
+    "90 softgels at 1 per day is about a 3-month supply."
+   ],
+   [
+    "What are the benefits of free membership?",
+    "Membership signup is free. Members can purchase at member prices and earn PV points with every purchase."
+   ]
+  ],
+  "contactTitle": "Contact",
+  "addrLabel": "Address",
+  "emailLabel": "Email",
+  "qrCap": "Scan or tap to sign up for free membership",
+  "disclaimer": "This product is a dietary supplement. It is not intended to diagnose, treat, cure, or prevent any disease. Individual results may vary."
+ },
+ "es": {
+  "kicker": "APOYO PARA LA SALUD OCULAR",
+  "productName": "Luaxanthin para la Salud Ocular de Atomy",
+  "subtitle": "Luteína + Zeaxantina + Astaxantina, con zinc y vitamina A — 90 cápsulas blandas vegetales",
+  "buyNow": "Comprar ahora",
+  "comingSoon": "Enlace próximamente",
+  "signup": "Registro gratuito de membresía",
+  "toastSoon": "El enlace de compra estará disponible pronto.",
+  "recTitle": "Recomendado para",
+  "rec": [
+   "Ojos cansados por pantallas y lectura",
+   "Quien desea apoyar la salud macular",
+   "Personas preocupadas por la fatiga ocular diaria",
+   "Quien busca un cuidado ocular sencillo una vez al día"
+  ],
+  "p1Title": "Luteína + Zeaxantina + Astaxantina",
+  "p1Body": "Tres ingredientes complejos para apoyar la salud ocular: la luteína, la zeaxantina y la astaxantina ayudan a apoyar la salud macular y aliviar la fatiga ocular.",
+  "p2Title": "Con zinc y vitamina A",
+  "p2Body": "Formulado con zinc y vitamina A además de los tres ingredientes para la salud ocular, para una nutrición ocular diaria completa.",
+  "p3Title": "Una cápsula pequeña al día",
+  "p3Body": "Cápsulas blandas vegetales pequeñas de 300 mg, solo una al día. Un frasco de 90 cápsulas es un suministro completo para 3 meses.",
+  "flow": "1 cápsula al día · 90 cápsulas · suministro para 3 meses",
+  "detailsTitle": "Detalles del producto",
+  "thItem": "Contenido del set",
+  "thVol": "Cantidad",
+  "items": [
+   [
+    "Cápsulas blandas",
+    "90"
+   ],
+   [
+    "Cada cápsula",
+    "300 mg"
+   ],
+   [
+    "Uso sugerido",
+    "1 al día"
+   ]
+  ],
+  "totalLabel": "Total",
+  "priceLabel": "Precio",
+  "howTitle": "Modo de uso",
+  "steps": [
+   [
+    "Tome una al día",
+    "Tome 1 cápsula blanda una vez al día con agua."
+   ],
+   [
+    "Sea constante",
+    "Tómela a la misma hora cada día para un cuidado ocular constante."
+   ],
+   [
+    "Suministro para 3 meses",
+    "Un frasco dura aproximadamente 3 meses."
+   ]
+  ],
+  "faqTitle": "Preguntas frecuentes",
+  "faq": [
+   [
+    "¿Cómo se toma?",
+    "Tome 1 cápsula blanda una vez al día con agua."
+   ],
+   [
+    "¿Cuánto dura un frasco?",
+    "90 cápsulas a 1 por día es un suministro de aproximadamente 3 meses."
+   ],
+   [
+    "¿Qué beneficios tiene el registro gratuito?",
+    "El registro de membresía es gratuito. Los miembros pueden comprar a precios de miembro y acumular puntos PV con cada compra."
+   ]
+  ],
+  "contactTitle": "Contacto",
+  "addrLabel": "Dirección",
+  "emailLabel": "Correo electrónico",
+  "qrCap": "Escanee o toque para registrarse gratis",
+  "disclaimer": "Este producto es un suplemento dietético. No está destinado a diagnosticar, tratar, curar ni prevenir ninguna enfermedad. Los resultados individuales pueden variar."
+ },
+ "ko": {
+  "kicker": "눈 건강 지원",
+  "productName": "애터미 아이 헬스 루아잔틴",
+  "subtitle": "루테인 + 지아잔틴 + 아스타잔틴, 아연과 비타민 A 함유 — 식물성 소프트젤 90캡슐",
+  "buyNow": "구매하기",
+  "comingSoon": "링크 준비 중",
+  "signup": "무료 회원가입",
+  "toastSoon": "구매 링크가 곧 준비됩니다.",
+  "recTitle": "이런 분께 추천합니다",
+  "rec": [
+   "화면과 독서로 눈이 피로하신 분",
+   "황반 건강을 지키고 싶으신 분",
+   "일상 속 눈 피로가 걱정되시는 분",
+   "하루 한 번 간편한 눈 관리를 원하시는 분"
+  ],
+  "p1Title": "루테인 + 지아잔틴 + 아스타잔틴",
+  "p1Body": "눈 건강을 위한 3가지 복합 성분인 루테인, 지아잔틴, 아스타잔틴이 황반 건강을 돕고 눈의 피로를 완화하는 데 도움을 줍니다.",
+  "p2Title": "아연과 비타민 A까지",
+  "p2Body": "눈 건강 3가지 성분에 아연과 비타민 A를 더해, 매일 균형 잡힌 눈 영양을 챙길 수 있도록 만들었습니다.",
+  "p3Title": "하루 한 알, 작은 소프트젤",
+  "p3Body": "작은 300mg 식물성 소프트젤을 하루 한 알만 드시면 됩니다. 90캡슐 한 병으로 3개월분입니다.",
+  "flow": "하루 1캡슐 · 90캡슐 · 3개월분",
+  "detailsTitle": "제품 상세 정보",
+  "thItem": "세트 구성",
+  "thVol": "용량",
+  "items": [
+   [
+    "소프트젤",
+    "90캡슐"
+   ],
+   [
+    "1캡슐",
+    "300mg"
+   ],
+   [
+    "섭취 방법",
+    "하루 1캡슐"
+   ]
+  ],
+  "totalLabel": "총 용량",
+  "priceLabel": "가격",
+  "howTitle": "사용 방법",
+  "steps": [
+   [
+    "하루 한 알",
+    "하루 1회, 1캡슐을 물과 함께 드세요."
+   ],
+   [
+    "꾸준히",
+    "매일 같은 시간에 드시면 꾸준한 눈 관리에 좋습니다."
+   ],
+   [
+    "3개월분",
+    "한 병으로 약 3개월 드실 수 있습니다."
+   ]
+  ],
+  "faqTitle": "자주 묻는 질문",
+  "faq": [
+   [
+    "어떻게 먹나요?",
+    "하루 1회, 1캡슐을 물과 함께 드세요."
+   ],
+   [
+    "한 병은 얼마나 먹나요?",
+    "90캡슐을 하루 1캡슐씩 드시면 약 3개월분입니다."
+   ],
+   [
+    "무료 회원가입을 하면 어떤 혜택이 있나요?",
+    "회원가입은 무료입니다. 회원은 회원가로 제품을 구매하실 수 있고, 구매할 때마다 PV 포인트가 적립됩니다."
+   ]
+  ],
+  "contactTitle": "문의하기",
+  "addrLabel": "주소",
+  "emailLabel": "이메일",
+  "qrCap": "QR 코드를 스캔하거나 눌러 무료로 회원가입하세요",
+  "disclaimer": "이 제품은 건강기능식품입니다. 질병의 진단, 치료, 완치 또는 예방을 목적으로 하지 않습니다. 개인에 따라 결과가 다를 수 있습니다."
+ }
+};
+
+let currentLang = "en";
+let toastTimer = null;
+
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+function setLang(lang){
+  if(!I18N[lang]) lang = "en";
+  currentLang = lang;
+  const d = I18N[lang];
+  document.documentElement.lang = lang === "ko" ? "ko" : (lang === "es" ? "es" : "en");
+
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    const key = el.getAttribute("data-i18n");
+    if(d[key] !== undefined) el.textContent = d[key];
+  });
+
+  // Recommended list
+  document.getElementById("recList").innerHTML =
+    d.rec.map(function(x){ return "<li>" + x + "</li>"; }).join("");
+
+  // Flow line
+  document.getElementById("flowLine").textContent = d.flow;
+
+  // Details table
+  let rows = d.items.map(function(it){
+    return "<tr><td>" + it[0] + "</td><td class='vol'>" + it[1] + "</td></tr>";
+  }).join("");
+  rows += "<tr class='total'><td>" + d.totalLabel + "</td><td class='vol'>27 g</td></tr>";
+  document.getElementById("detailsBody").innerHTML = rows;
+
+  // Steps
+  document.getElementById("stepsList").innerHTML =
+    d.steps.map(function(s){
+      return "<li><span><b>" + s[0] + "</b> — " + s[1] + "</span></li>";
+    }).join("");
+
+  // FAQ
+  document.getElementById("faqList").innerHTML =
+    d.faq.map(function(f){
+      return "<div class='faq-item'>" +
+        "<button type='button' class='faq-q' aria-expanded='false'><span>" + f[0] + "</span><span class='chev'>▾</span></button>" +
+        "<div class='faq-a'><p>" + f[1] + "</p></div></div>";
+    }).join("");
+  bindFaq();
+
+  // Language buttons
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+  });
+}
+
+function bindFaq(){
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    const btn = item.querySelector(".faq-q");
+    btn.addEventListener("click", function(){
+      const open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+}
+
+function initButtons(){
+  const buy = document.getElementById("buyBtn");
+  const note = document.getElementById("soonNote");
+  if(CONFIG.buyUrl){
+    buy.href = CONFIG.buyUrl;
+    buy.target = "_blank";
+    buy.rel = "noopener";
+    buy.removeAttribute("role");
+    buy.removeAttribute("tabindex");
+    note.hidden = true;
+  } else {
+    buy.removeAttribute("href");
+    buy.classList.add("is-soon");
+    note.hidden = false;
+    buy.addEventListener("click", function(){
+      showToast(I18N[currentLang].toastSoon);
+    });
+    buy.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){
+        e.preventDefault();
+        showToast(I18N[currentLang].toastSoon);
+      }
+    });
+  }
+  const signup = document.getElementById("signupBtn");
+  signup.href = CONFIG.signupUrl;
+  document.getElementById("qrLink").href = CONFIG.signupUrl;
+
+  // QR code generated from CONFIG.signupUrl so it stays in sync.
+  // If the QR API is unreachable, fall back to the bundled QR image
+  // of the same signup link.
+  const qr = document.getElementById("qrImg");
+  qr.onerror = function(){
+    qr.onerror = null;
+    qr.src = qr.getAttribute("data-fallback");
+  };
+  qr.src =
+    "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" +
+    encodeURIComponent(CONFIG.signupUrl);
+}
+
+document.querySelectorAll(".lang button").forEach(function(b){
+  b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+});
+
+initButtons();
+setLang("en");
+</script>
+</body>
+</html>
