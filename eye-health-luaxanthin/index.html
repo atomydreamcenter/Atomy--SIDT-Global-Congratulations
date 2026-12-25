@@ -350,6 +350,12 @@ const CONFIG = {
   buyUrl: "https://atomy.page/9XGEulrr",
   signupUrl: "https://us.atomy.com/gate/join/easyreg/v2/49931562"
 };
+/* Partner link parameters: ?buy=&signup=&center=&name=&kakao=&whatsapp=&email=&phone= */
+(function(){var q=new URLSearchParams(location.search);
+ if(q.get('buy'))CONFIG.buyUrl=q.get('buy');
+ if(q.get('signup'))CONFIG.signupUrl=q.get('signup');
+ window.__partner=q;})();
+
 
 const I18N = {
  "en": {
@@ -699,6 +705,20 @@ document.querySelectorAll(".lang button").forEach(function(b){
 
 initButtons();
 setLang("en");
+
+(function(){var q=window.__partner;if(!q)return;
+ function set(sel,v){var e=document.querySelector(sel);if(e&&v)e.textContent=v;}
+ set('.contact-name',q.get('center'));set('.contact-person',q.get('name'));
+ var rows=document.querySelectorAll('.contact-lines .row');
+ rows.forEach(function(r){var l=r.querySelector('.lbl');if(!l)return;var t=l.textContent;
+  if(t==='KakaoTalk'&&q.get('kakao'))r.children[1].textContent=q.get('kakao');
+  if(t==='WhatsApp'&&q.get('whatsapp'))r.children[1].textContent=q.get('whatsapp');
+  if(q.get('email')&&r.querySelector('a[href^="mailto:"]')){var a=r.querySelector('a');a.textContent=q.get('email');a.href='mailto:'+q.get('email');}});
+ if(q.get('phone')){var box=document.querySelector('.contact-lines');
+  if(box){var d=document.createElement('div');d.className='row';
+   d.innerHTML='<span class="lbl">Phone</span><span></span>';
+   d.children[1].textContent=q.get('phone');box.appendChild(d);}}
+})();
 </script>
 </body>
 </html>
