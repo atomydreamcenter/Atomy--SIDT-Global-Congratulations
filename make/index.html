@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 제품 링크 만들기 · Strategic Imperial Dream Team</title>
+<meta property="og:title" content="내 제품 링크 만들기">
+<meta property="og:description" content="제품과 내 링크·연락처를 넣으면 SNS에 올릴 내 전용 제품 페이지 링크가 만들어집니다.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI','Malgun Gothic',sans-serif;background:linear-gradient(160deg,#0a1f44,#123a7d);color:#fff;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:26px;margin:6px 0 4px}.sub{opacity:.85;font-size:14px;margin:0 0 22px;line-height:1.5}
+.card{background:#fff;color:#14213d;border-radius:18px;padding:22px 20px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 6px;color:#123a7d}
+label:first-child{margin-top:0}
+input,select{width:100%;padding:12px;border:1.5px solid #c9d4e8;border-radius:10px;font-size:15px}
+input:focus,select:focus{outline:none;border-color:#d4af37}
+.hint{font-size:12px;color:#7a879c;margin-top:4px}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#b8860b,#d4af37);color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+#result{display:none;margin-top:20px}
+#link{word-break:break-all;background:#f2f5fb;border:1.5px dashed #b9c7e2;border-radius:10px;padding:12px;font-size:13px;color:#123a7d}
+.row{display:flex;gap:10px}.row button{flex:1}
+.copy{background:#123a7d}.open{background:#fff;color:#123a7d;border:1.5px solid #123a7d}
+#caption{white-space:pre-wrap;background:#f2f5fb;border-radius:10px;padding:12px;font-size:13px;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#14213d;color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}
+.foot{text-align:center;opacity:.8;font-size:12px;margin-top:20px}
+</style></head><body>
+<div class="wrap">
+<h1>🔗 내 제품 링크 만들기</h1>
+<p class="sub">제품을 고르고 내 구매·무료회원가입 링크와 연락처를 넣으세요. 내 전용 제품 페이지 링크와 SNS 게시 문구가 바로 만들어집니다.</p>
+<div class="card">
+<label>제품</label>
+<select id="product">
+<option value="hemohim|Atomy HemoHIM|#Atomy #HemoHIM #ImmuneSupport #AtomyDreamCenter #SIDT #애터미 #헤모힘">헤모힘 (HemoHIM)</option>
+<option value="derma-real-cica-set|Atomy Derma Real Cica Set|#Atomy #DermaRealCica #Centella #SensitiveSkin #AtomyDreamCenter #SIDT #애터미 #더마리얼시카">더마 리얼 시카 세트</option>
+<option value="pomegranate-beauty|Atomy Pomegranate Beauty|#Atomy #PomegranateBeauty #AtomyDreamCenter #SIDT #애터미 #석류미인">석류미인 (Pomegranate Beauty)</option>
+<option value="synergy-ampoule|Atomy Synergy Ampoule|#Atomy #SynergyAmpoule #AtomyDreamCenter #SIDT #애터미 #시너지앰플">시너지 앰플</option>
+<option value="eye-health-luaxanthin|Atomy Eye Health Luaxanthin|#Atomy #EyeHealth #Luaxanthin #AtomyDreamCenter #SIDT #애터미 #루아잔틴">아이 헬스 루아잔틴</option>
+<option value="toothpaste|Atomy Toothpaste|#Atomy #Toothpaste #Propolis #AtomyDreamCenter #SIDT #애터미 #치약">치약 (Toothpaste)</option>
+</select>
+<label>제품구매 링크 *</label>
+<input id="buy" placeholder="https://atomy.page/..." inputmode="url">
+<label>무료회원가입 링크 *</label>
+<input id="signup" placeholder="https://us.atomy.com/gate/join/easyreg/v2/..." inputmode="url">
+<label>센터 이름</label>
+<input id="center" placeholder="예: Atomy Dream Center">
+<label>이름</label>
+<input id="name" placeholder="예: Sang Soo Lee">
+<label>카카오톡 ID</label>
+<input id="kakao" placeholder="예: blue4world">
+<label>WhatsApp</label>
+<input id="whatsapp" placeholder="예: blue4world 또는 전화번호">
+<label>이메일</label>
+<input id="email" placeholder="예: name@gmail.com" inputmode="email">
+<label>전화번호</label>
+<input id="phone" placeholder="예: 443-000-0000" inputmode="tel">
+<p class="hint">연락처는 넣은 것만 페이지에 표시됩니다. 비워 두면 기본 연락처가 나옵니다.</p>
+<button id="make">내 링크 만들기</button>
+<div id="result">
+<label>내 전용 링크</label>
+<div id="link"></div>
+<div class="row"><button class="copy" id="copyLink">링크 복사</button><button class="open" id="openLink">페이지 열어보기</button></div>
+<label>SNS 게시 문구</label>
+<div id="caption"></div>
+<div class="row"><button class="copy" id="copyCap">문구 복사</button></div>
+</div>
+</div>
+<p class="foot">Strategic Imperial Dream Team · MY SUCCESS = YOUR SUCCESS</p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+var BASE="https://atomydreamcenter.github.io/Atomy--SIDT-Global-Congratulations/";
+var curLink="",curCap="";
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200);}
+function val(id){return document.getElementById(id).value.trim();}
+document.getElementById('make').onclick=function(){
+ var buy=val('buy'),signup=val('signup');
+ if(!buy||!signup){toast('제품구매 링크와 무료회원가입 링크를 넣어주세요');return;}
+ var parts=document.getElementById('product').value.split('|');
+ var q=new URLSearchParams();q.set('buy',buy);q.set('signup',signup);
+ ['center','name','kakao','whatsapp','email','phone'].forEach(function(k){var v=val(k);if(v)q.set(k,v);});
+ curLink=BASE+parts[0]+'/?'+q.toString();
+ curCap='✨ '+parts[1]+' ✨\n👉 '+curLink+'\n\n'+parts[2];
+ document.getElementById('link').textContent=curLink;
+ document.getElementById('caption').textContent=curCap;
+ document.getElementById('result').style.display='block';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+ try{localStorage.setItem('sidt_makelink',JSON.stringify({buy:buy,signup:signup,center:val('center'),name:val('name'),kakao:val('kakao'),whatsapp:val('whatsapp'),email:val('email'),phone:val('phone')}));}catch(e){}
+};
+function copy(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast('복사됐어요')});}
+document.getElementById('copyLink').onclick=function(){copy(curLink)};
+document.getElementById('copyCap').onclick=function(){copy(curCap)};
+document.getElementById('openLink').onclick=function(){window.open(curLink,'_blank')};
+try{var s=JSON.parse(localStorage.getItem('sidt_makelink')||'{}');
+ ['buy','signup','center','name','kakao','whatsapp','email','phone'].forEach(function(k){if(s[k])document.getElementById(k).value=s[k];});}catch(e){}
+</script></body></html>
