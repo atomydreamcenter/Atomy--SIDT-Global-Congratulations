@@ -41,8 +41,6 @@ button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;backg
 <input id="buy" placeholder="https://atomy.page/..." inputmode="url">
 <label>무료회원가입 링크 *</label>
 <input id="signup" placeholder="https://us.atomy.com/gate/join/easyreg/v2/..." inputmode="url">
-<label>센터 이름</label>
-<input id="center" placeholder="예: Atomy Dream Center">
 <label>이름</label>
 <input id="name" placeholder="예: Sang Soo Lee">
 <label>카카오톡 ID</label>
@@ -76,20 +74,20 @@ document.getElementById('make').onclick=function(){
  var buy=val('buy'),signup=val('signup');
  if(!buy||!signup){toast('제품구매 링크와 무료회원가입 링크를 넣어주세요');return;}
  var parts=document.getElementById('product').value.split('|');
- var q=new URLSearchParams();q.set('buy',buy);q.set('signup',signup);
- ['center','name','kakao','whatsapp','email','phone'].forEach(function(k){var v=val(k);if(v)q.set(k,v);});
+ var q=new URLSearchParams();q.set('buy',buy);q.set('signup',signup);q.set('center','Atomy Dream Center');
+ ['name','kakao','whatsapp','email','phone'].forEach(function(k){var v=val(k);if(v)q.set(k,v);});
  curLink=BASE+parts[0]+'/?'+q.toString();
  curCap='✨ '+parts[1]+' ✨\n👉 '+curLink+'\n\n'+parts[2];
  document.getElementById('link').textContent=curLink;
  document.getElementById('caption').textContent=curCap;
  document.getElementById('result').style.display='block';
  document.getElementById('result').scrollIntoView({behavior:'smooth'});
- try{localStorage.setItem('sidt_makelink',JSON.stringify({buy:buy,signup:signup,center:val('center'),name:val('name'),kakao:val('kakao'),whatsapp:val('whatsapp'),email:val('email'),phone:val('phone')}));}catch(e){}
+ try{localStorage.setItem('sidt_makelink',JSON.stringify({buy:buy,signup:signup,name:val('name'),kakao:val('kakao'),whatsapp:val('whatsapp'),email:val('email'),phone:val('phone')}));}catch(e){}
 };
 function copy(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast('복사됐어요')});}
 document.getElementById('copyLink').onclick=function(){copy(curLink)};
 document.getElementById('copyCap').onclick=function(){copy(curCap)};
 document.getElementById('openLink').onclick=function(){window.open(curLink,'_blank')};
 try{var s=JSON.parse(localStorage.getItem('sidt_makelink')||'{}');
- ['buy','signup','center','name','kakao','whatsapp','email','phone'].forEach(function(k){if(s[k])document.getElementById(k).value=s[k];});}catch(e){}
+ ['buy','signup','name','kakao','whatsapp','email','phone'].forEach(function(k){if(s[k])document.getElementById(k).value=s[k];});}catch(e){}
 </script></body></html>
