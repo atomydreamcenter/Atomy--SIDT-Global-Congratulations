@@ -25,6 +25,11 @@ button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;backg
 .foot{text-align:center;opacity:.8;font-size:12px;margin-top:20px}
 </style></head><body>
 <div class="wrap">
+<div style="text-align:right;margin-bottom:10px">
+<button class="langbtn" data-l="ko" style="width:auto;margin:0 0 0 6px;padding:7px 14px;font-size:13px;background:rgba(255,255,255,.18)">한국어</button>
+<button class="langbtn" data-l="en" style="width:auto;margin:0 0 0 6px;padding:7px 14px;font-size:13px;background:rgba(255,255,255,.18)">EN</button>
+<button class="langbtn" data-l="es" style="width:auto;margin:0 0 0 6px;padding:7px 14px;font-size:13px;background:rgba(255,255,255,.18)">ES</button>
+</div>
 <h1>🔗 내 제품 링크 만들기</h1>
 <p class="sub">제품을 고르고 내 구매·무료회원가입 링크와 연락처를 넣으세요. 내 전용 제품 페이지 링크와 SNS 게시 문구가 바로 만들어집니다.</p>
 <div class="card">
@@ -108,4 +113,19 @@ document.getElementById('copyCap').onclick=function(){copy(curCap)};
 document.getElementById('openLink').onclick=function(){window.open(curLink,'_blank')};
 try{var s=JSON.parse(localStorage.getItem('sidt_makelink')||'{}');
  ['buy','signup','name','kakao','whatsapp','email','phone'].forEach(function(k){if(s[k])document.getElementById(k).value=s[k];});}catch(e){}
+
+var I18N={
+en:{'🔗 내 제품 링크 만들기':'🔗 Create My Product Link','제품을 고르고 내 구매·무료회원가입 링크와 연락처를 넣으세요. 내 전용 제품 페이지 링크와 SNS 게시 문구가 바로 만들어집니다.':'Choose a product and enter your purchase link, free signup link, and contact info. Your personal product page link and SNS caption are created instantly.','제품':'Product','제품구매 링크 *':'Product purchase link *','무료회원가입 링크 *':'Free membership signup link *','이름':'Name','카카오톡 ID':'KakaoTalk ID','이메일':'Email','전화번호':'Phone','연락처는 넣은 것만 페이지에 표시됩니다. 비워 두면 기본 연락처가 나옵니다.':'Only the contact info you enter is shown. Leave blank to show the default.','내 링크 만들기':'Create my link','내 전용 링크':'My personal link','링크 복사':'Copy link','페이지 열어보기':'Open page','SNS 게시 문구':'SNS caption','문구 복사':'Copy caption','제품명 *':'Product name *','✏️ 다른 제품 직접 입력 (전 제품 가능)':'✏️ Enter another product (all products)','헤모힘 (HemoHIM)':'HemoHIM','더마 리얼 시카 세트':'Derma Real Cica Set','석류미인 (Pomegranate Beauty)':'Pomegranate Beauty','시너지 앰플':'Synergy Ampoule','아이 헬스 루아잔틴':'Eye Health Luaxanthin','치약 (Toothpaste)':'Toothpaste'},
+es:{'🔗 내 제품 링크 만들기':'🔗 Crear mi enlace de producto','제품을 고르고 내 구매·무료회원가입 링크와 연락처를 넣으세요. 내 전용 제품 페이지 링크와 SNS 게시 문구가 바로 만들어집니다.':'Elige un producto e ingresa tu enlace de compra, enlace de registro gratuito y contacto. Tu enlace personal y el texto para redes se crean al instante.','제품':'Producto','제품구매 링크 *':'Enlace de compra *','무료회원가입 링크 *':'Enlace de registro gratuito *','이름':'Nombre','카카오톡 ID':'ID de KakaoTalk','이메일':'Correo electrónico','전화번호':'Teléfono','연락처는 넣은 것만 페이지에 표시됩니다. 비워 두면 기본 연락처가 나옵니다.':'Solo se muestra el contacto que ingreses. Déjalo en blanco para mostrar el predeterminado.','내 링크 만들기':'Crear mi enlace','내 전용 링크':'Mi enlace personal','링크 복사':'Copiar enlace','페이지 열어보기':'Abrir página','SNS 게시 문구':'Texto para redes','문구 복사':'Copiar texto','제품명 *':'Nombre del producto *','✏️ 다른 제품 직접 입력 (전 제품 가능)':'✏️ Ingresar otro producto (todos)','헤모힘 (HemoHIM)':'HemoHIM','더마 리얼 시카 세트':'Derma Real Cica Set','석류미인 (Pomegranate Beauty)':'Pomegranate Beauty','시너지 앰플':'Synergy Ampoule','아이 헬스 루아잔틴':'Eye Health Luaxanthin','치약 (Toothpaste)':'Toothpaste'}};
+var orig={};
+document.querySelectorAll('h1,.sub,label,button,option,.hint').forEach(function(e,i){orig[i]=e.textContent;e.dataset.i=i;});
+function setLang(l){
+ document.querySelectorAll('h1,.sub,label,button,option,.hint').forEach(function(e){
+  var ko=orig[e.dataset.i];
+  e.textContent=(l==='ko'||!I18N[l][ko])?ko:I18N[l][ko];});
+ document.querySelectorAll('.langbtn').forEach(function(b){b.style.background=b.dataset.l===l?'#d4af37':'rgba(255,255,255,.18)';});
+ try{localStorage.setItem('sidt_make_lang',l);}catch(e){}
+}
+document.querySelectorAll('.langbtn').forEach(function(b){b.onclick=function(){setLang(b.dataset.l);};});
+try{setLang(localStorage.getItem('sidt_make_lang')||'ko');}catch(e){setLang('ko');}
 </script></body></html>
