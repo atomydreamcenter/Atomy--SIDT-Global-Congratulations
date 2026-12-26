@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atomy Product</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI','Malgun Gothic',sans-serif;background:linear-gradient(160deg,#0a1f44,#123a7d);color:#fff;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:24px 18px 48px}
+.lang{text-align:right;margin-bottom:12px}
+.lang button{background:rgba(255,255,255,.15);color:#fff;border:0;padding:7px 13px;border-radius:999px;margin-left:6px;cursor:pointer;font-weight:700}
+.lang button.on{background:#d4af37}
+.card{background:#fff;color:#14213d;border-radius:18px;padding:24px 20px;box-shadow:0 12px 32px rgba(0,0,0,.35);text-align:center}
+#img{width:100%;max-height:340px;object-fit:contain;border-radius:12px;display:none}
+.kicker{color:#b8860b;font-weight:800;letter-spacing:2px;font-size:12px;margin-top:14px}
+h1{font-size:28px;margin:6px 0}
+.kv{display:flex;justify-content:center;gap:26px;margin:14px 0;font-size:16px}
+.kv b{color:#123a7d}
+.btn{display:block;padding:15px;border-radius:12px;font-size:17px;font-weight:800;text-decoration:none;margin-top:12px}
+.buy{background:linear-gradient(90deg,#b8860b,#d4af37);color:#fff}
+.signup{background:#123a7d;color:#fff}
+.contact{margin-top:22px;text-align:left;border-top:1px solid #e3e9f4;padding-top:16px}
+.contact-name{font-weight:800;color:#123a7d;margin:0}
+.contact-person{margin:2px 0 10px}
+.row{display:flex;justify-content:space-between;padding:5px 0;font-size:14px}
+.lbl{color:#7a879c;font-weight:700}
+.qr{margin-top:16px;text-align:center}
+.qr p{font-size:13px;color:#7a879c}
+.foot{text-align:center;opacity:.85;font-size:12px;margin-top:20px}
+</style></head><body>
+<div class="wrap">
+<div class="lang"><button data-l="ko">한국어</button><button data-l="en">EN</button><button data-l="es">ES</button></div>
+<div class="card">
+<img id="img" alt="">
+<div class="kicker">ATOMY</div>
+<h1 id="name">Atomy Product</h1>
+<div class="kv" id="kv"></div>
+<a class="btn buy" id="buy" target="_blank" rel="noopener"></a>
+<a class="btn signup" id="signup" target="_blank" rel="noopener"></a>
+<div class="contact">
+<p class="contact-name" id="center">Atomy Dream Center</p>
+<p class="contact-person" id="person"></p>
+<div id="lines"></div>
+<div class="qr"><a id="qrLink" target="_blank" rel="noopener"><img id="qr" width="180" height="180" alt="QR"></a><p id="qrCap"></p></div>
+</div>
+</div>
+<p class="foot">MY SUCCESS = YOUR SUCCESS</p>
+</div>
+<script>
+var q=new URLSearchParams(location.search);
+var T={ko:{buy:'제품 구매하기',signup:'무료 회원가입',qr:'스캔하면 무료 회원가입',price:'가격'},en:{buy:'Buy Now',signup:'Free Membership Signup',qr:'Scan to sign up for free membership',price:'Price'},es:{buy:'Comprar ahora',signup:'Registro gratuito',qr:'Escanea para registrarte gratis',price:'Precio'}};
+var lang='ko';
+function render(){
+ var t=T[lang];
+ document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===lang)});
+ document.getElementById('buy').textContent=t.buy;
+ document.getElementById('signup').textContent=t.signup;
+ document.getElementById('qrCap').textContent=t.qr;
+ var kv='';
+ if(q.get('price'))kv+='<span>'+t.price+' <b>'+q.get('price')+'</b></span>';
+ if(q.get('pv'))kv+='<span>PV <b>'+q.get('pv')+'</b></span>';
+ document.getElementById('kv').innerHTML=kv;
+}
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){lang=b.dataset.l;render();}});
+if(q.get('name')){document.getElementById('name').textContent=q.get('name');document.title=q.get('name');}
+if(q.get('img')){var i=document.getElementById('img');i.src=q.get('img');i.style.display='block';}
+document.getElementById('buy').href=q.get('buy')||'#';
+document.getElementById('signup').href=q.get('signup')||'#';
+document.getElementById('qrLink').href=q.get('signup')||'#';
+document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(q.get('signup')||'');
+if(q.get('center'))document.getElementById('center').textContent=q.get('center');
+if(q.get('person'))document.getElementById('person').textContent=q.get('person');
+var lines='';
+[['KakaoTalk','kakao'],['WhatsApp','whatsapp'],['Email','email'],['Phone','phone']].forEach(function(p){
+ if(q.get(p[1])){var v=document.createElement('span');v.textContent=q.get(p[1]);
+  lines+='<div class="row"><span class="lbl">'+p[0]+'</span><span>'+v.innerHTML+'</span></div>';}});
+document.getElementById('lines').innerHTML=lines;
+render();
+</script></body></html>
