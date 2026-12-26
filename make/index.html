@@ -36,7 +36,19 @@ button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;backg
 <option value="synergy-ampoule|Atomy Synergy Ampoule|#Atomy #SynergyAmpoule #AtomyDreamCenter #SIDT #애터미 #시너지앰플">시너지 앰플</option>
 <option value="eye-health-luaxanthin|Atomy Eye Health Luaxanthin|#Atomy #EyeHealth #Luaxanthin #AtomyDreamCenter #SIDT #애터미 #루아잔틴">아이 헬스 루아잔틴</option>
 <option value="toothpaste|Atomy Toothpaste|#Atomy #Toothpaste #Propolis #AtomyDreamCenter #SIDT #애터미 #치약">치약 (Toothpaste)</option>
+<option value="custom">✏️ 다른 제품 직접 입력 (전 제품 가능)</option>
 </select>
+<div id="customBox" style="display:none">
+<label>제품명 *</label>
+<input id="pname" placeholder="예: Atomy Absolute CellActive Skincare Set">
+<label>가격 (선택)</label>
+<input id="price" placeholder="예: $260.00">
+<label>PV (선택)</label>
+<input id="pv" placeholder="예: 175,000 PV">
+<label>제품 사진 주소 (선택)</label>
+<input id="img" placeholder="https://...jpg" inputmode="url">
+<p class="hint">사진 주소를 비워 두면 사진 없이 만들어집니다.</p>
+</div>
 <label>제품구매 링크 *</label>
 <input id="buy" placeholder="https://atomy.page/..." inputmode="url">
 <label>무료회원가입 링크 *</label>
@@ -70,14 +82,30 @@ var BASE="https://atomydreamcenter.github.io/Atomy--SIDT-Global-Congratulations/
 var curLink="",curCap="";
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200);}
 function val(id){return document.getElementById(id).value.trim();}
+document.getElementById('product').onchange=function(){
+ document.getElementById('customBox').style.display=this.value==='custom'?'block':'none';};
 document.getElementById('make').onclick=function(){
  var buy=val('buy'),signup=val('signup');
  if(!buy||!signup){toast('제품구매 링크와 무료회원가입 링크를 넣어주세요');return;}
- var parts=document.getElementById('product').value.split('|');
+ var sel=document.getElementById('product').value;
  var q=new URLSearchParams();q.set('buy',buy);q.set('signup',signup);q.set('center','Atomy Dream Center');
- ['name','kakao','whatsapp','email','phone'].forEach(function(k){var v=val(k);if(v)q.set(k,v);});
- curLink=BASE+parts[0]+'/?'+q.toString();
- curCap='✨ '+parts[1]+' ✨\n👉 '+curLink+'\n\n'+parts[2];
+ ['kakao','whatsapp','email','phone'].forEach(function(k){var v=val(k);if(v)q.set(k,v);});
+ var pname,tags;
+ if(sel==='custom'){
+  pname=val('pname');if(!pname){toast('제품명을 넣어주세요');return;}
+  q.set('name',pname);
+  if(val('price'))q.set('price',val('price'));
+  if(val('pv'))q.set('pv',val('pv'));
+  if(val('img'))q.set('img',val('img'));
+  if(val('name'))q.set('person',val('name'));
+  curLink=BASE+'product/?'+q.toString();
+  tags='#Atomy #AtomyDreamCenter #SIDT #애터미';
+ }else{
+  var parts=sel.split('|');pname=parts[1];tags=parts[2];
+  if(val('name'))q.set('name',val('name'));
+  curLink=BASE+parts[0]+'/?'+q.toString();
+ }
+ curCap='✨ '+pname+' ✨\n👉 '+curLink+'\n\n'+tags;
  document.getElementById('link').textContent=curLink;
  document.getElementById('caption').textContent=curCap;
  document.getElementById('result').style.display='block';
