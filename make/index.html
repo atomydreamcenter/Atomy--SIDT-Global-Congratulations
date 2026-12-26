@@ -41,13 +41,6 @@ button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;backg
 <div id="customBox" style="display:none">
 <label>제품명 *</label>
 <input id="pname" placeholder="예: Atomy Absolute CellActive Skincare Set">
-<label>가격 (선택)</label>
-<input id="price" placeholder="예: $260.00">
-<label>PV (선택)</label>
-<input id="pv" placeholder="예: 175,000 PV">
-<label>제품 사진 주소 (선택)</label>
-<input id="img" placeholder="https://...jpg" inputmode="url">
-<p class="hint">사진 주소를 비워 두면 사진 없이 만들어집니다.</p>
 </div>
 <label>제품구매 링크 *</label>
 <input id="buy" placeholder="https://atomy.page/..." inputmode="url">
@@ -94,9 +87,6 @@ document.getElementById('make').onclick=function(){
  if(sel==='custom'){
   pname=val('pname');if(!pname){toast('제품명을 넣어주세요');return;}
   q.set('name',pname);
-  if(val('price'))q.set('price',val('price'));
-  if(val('pv'))q.set('pv',val('pv'));
-  if(val('img'))q.set('img',val('img'));
   if(val('name'))q.set('person',val('name'));
   curLink=BASE+'product/?'+q.toString();
   tags='#Atomy #AtomyDreamCenter #SIDT #애터미';
